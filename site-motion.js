@@ -14,7 +14,7 @@ const paper = document.querySelector('[data-paper-clay]');
 export const syncControlMarkers = mountCardMarkers(motionPreference);
 mountCatalog(syncControlMarkers);
 
-for (const rail of document.querySelectorAll('.W_MaterialRailTrack')) {
+for (const rail of document.querySelectorAll('.W_MaterialRailTrack, .styleguide-nav')) {
   rail.addEventListener('focusin', ({ target }) => {
     if (target.matches(':focus-visible')) target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
