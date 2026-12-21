@@ -3,12 +3,11 @@
 @import "./typography.css";
 @import "./material-rail.css";
 @import "./doodles.css";
+@import "./site-footer.css";
 
 :root {
   --paper-shadow-card: 0 3px 5px 0 rgb(var(--paper-shadow-color) / 6%);
   --paper-shadow-banner: 0 4px 8px 0 rgb(var(--paper-shadow-color) / 7%);
-  --footer-background: #000;
-  --paper-shadow-footer: inset 0 4px 8px -4px rgb(var(--paper-shadow-color) / 32%);
   --paper-fold-offset: -2px 0;
   --paper-shadow-fold: var(--paper-fold-offset) 2px 0 rgb(var(--paper-shadow-color) / 5%);
   --text: 1rem;
@@ -34,7 +33,6 @@
   --wall-width: calc(var(--wall-height) / 3);
   font-family: var(--font);
   font-size: 100%;
-  background: var(--paper);
   color: var(--ink);
 }
 
@@ -91,6 +89,21 @@ button, a { touch-action: manipulation; }
   isolation: isolate;
 }
 
+/* Keep one continuous sheet behind the ink and clay, including both gutters. */
+:root:not([data-page-transition]) .W_PageShell > main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: var(--paper-base);
+  pointer-events: none;
+}
+
+/* A clay scene has its own stacking context inside the page margins. */
+:root:not([data-page-transition]) .W_PageShell > main[data-paper-clay]::before {
+  inset-inline: calc(-1 * var(--page-gutter-start)) calc(-1 * var(--page-gutter-end));
+}
+
 .W_PaperSurface { background: var(--paper); }
 .W_PaperSurface--card { box-shadow: var(--paper-shadow-card); }
 
@@ -105,55 +118,6 @@ button, a { touch-action: manipulation; }
 .A_MaterialCover:is(.O_FeatureBanner__cover, .O_MaterialRailCard__cover) {
   box-sizing: border-box;
   padding: clamp(13px, 1.15vw, 16px);
-}
-
-.S_SiteFooter {
-  --button-focus: var(--paper);
-  --button-marker: #72531c;
-  position: relative;
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: end;
-  min-block-size: clamp(24rem, 38vw, 42rem);
-  margin-inline: calc(-1 * var(--page-gutter-start)) calc(-1 * var(--page-gutter-end));
-  padding: 1.5rem var(--page-gutter-end) max(1.5rem, env(safe-area-inset-bottom, 0px)) var(--page-gutter-start);
-  color: var(--paper);
-  pointer-events: none;
-}
-
-.S_SiteFooter::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--footer-background);
-  box-shadow: var(--paper-shadow-footer);
-}
-
-.S_SiteFooter .text-button {
-  pointer-events: auto;
-}
-
-.C_FooterLinks {
-  grid-column: 1 / 9;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .5rem;
-}
-
-.S_SiteFooter__top {
-  grid-column: 9 / -1;
-  justify-self: end;
-}
-
-@media (width < 24rem) {
-  /* The longer links can use the space above the bottom-right action. */
-  .C_FooterLinks,
-  .S_SiteFooter__top {
-    grid-area: 1 / 1 / 2 / -1;
-  }
 }
 
 .plant-layout {

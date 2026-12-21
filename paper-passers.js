@@ -1,7 +1,7 @@
 import { firstPressPose, pressDurations } from './clay-press.js';
 import { blocksLane, measureRouteBlockers, nearestFreeTop, overlaps, paperRect, passerCards, passerLanes } from './paper-space.js';
 
-const characters = {
+export const characters = {
   beetle: { label: 'жука-пуговицу', cycle: 320, speed: 210, sway: 3, rhythm: [.09, .43, .52, .87] },
   moth: { label: 'мотылька', path: 'moth', cycle: 270, speed: 175, sway: 14, fixedLight: true },
   dumpling: { label: 'пельмешек', cycle: 680, speed: 125, sway: 2, rhythm: [0, .28, .36, .81] },
@@ -14,6 +14,20 @@ const previews = {
   'boat-group': { ...characters.boat, label: 'группу корабликов', fixedLight: true, count: 3 },
 };
 const previewAliases = new Map([['moth-v2', 'moth'], ['cork-v2', 'cork']]);
+
+export function drawPasserPose(sprite, pose, columns = 4) {
+  if (sprite.dataset.pose === String(pose)) return;
+  sprite.dataset.pose = pose;
+  sprite.style.transform = `translate(${-(pose % columns) * 100 / columns}%, ${-Math.floor(pose / columns) * 50}%)`;
+}
+
+export function pressPose(elapsed) {
+  for (const [index, duration] of pressDurations.entries()) {
+    if (elapsed < duration) return firstPressPose + index;
+    elapsed -= duration;
+  }
+  return null;
+}
 
 function play(actor, sprites, character, lane, direction, { inView, onFinish, canStep, covered }) {
   let elapsed = 0;
@@ -46,9 +60,7 @@ function play(actor, sprites, character, lane, direction, { inView, onFinish, ca
   function draw(pose, synchronized = false) {
     for (const [index, sprite] of sprites.entries()) {
       const current = synchronized ? pose : (pose + index) % poses;
-      if (sprite.dataset.pose === String(current)) continue;
-      sprite.dataset.pose = current;
-      sprite.style.transform = `translate(${-(current % poses) * 100 / poses}%, ${-Math.floor(current / poses) * 50}%)`;
+      drawPasserPose(sprite, current, poses);
     }
   }
 
@@ -103,13 +115,9 @@ function play(actor, sprites, character, lane, direction, { inView, onFinish, ca
     if (pressed === null) {
       draw(hovered ? firstPressPose : pose, hovered);
     } else {
-      let remaining = pressed;
-      const still = pressDurations.findIndex((duration) => {
-        remaining -= duration;
-        return remaining < 0;
-      });
-      if (still !== -1) {
-        draw(firstPressPose + still, true);
+      const still = pressPose(pressed);
+      if (still !== null) {
+        draw(still, true);
         pressed += dt;
       } else {
         delete actor.dataset.pressed;

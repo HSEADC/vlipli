@@ -1,10 +1,11 @@
 @import "./ui-controls.css";
 @import "./typography.css";
+@import "./site-footer.css";
 
 :root { --muted: var(--ink-muted); --line: var(--ink-rule); --soft: var(--ink-wash); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { background: var(--paper); scroll-padding-block-start: calc(var(--site-masthead-size, var(--site-header-height)) + .75rem); }
+html { background: var(--paper-base); scroll-padding-block-start: calc(var(--site-masthead-size, var(--site-header-height)) + .75rem); }
 body { margin: 0; color: var(--ink); font: var(--type-reading); }
 a { color: inherit; text-underline-offset: .2em; }
 button, input { font: inherit; }
@@ -57,11 +58,11 @@ input[type="range"] { display: block; width: 100%; height: 32px; margin: 4px 0 0
 .sources { font: var(--type-small); margin: 18px 0 0; color: var(--muted); }
 .downloads { display: flex; flex-wrap: wrap; gap: 24px; padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--line); }
 .gallery-pick { margin-block-start: 2rem; }
-footer { margin-top: 58px; padding: 23px 0 28px; border-top: 1px solid var(--line); display: flex; gap: 30px; justify-content: space-between; align-items: start; color: var(--muted); font: var(--type-small); }
-footer p { margin: 0; }
-footer p:first-child { white-space: nowrap; }
-footer p:last-child { max-width: 390px; }
-footer span { margin: 0 7px; }
+.gallery-notes { margin-top: 58px; padding: 23px 0 28px; border-top: 1px solid var(--line); display: flex; gap: 30px; justify-content: space-between; align-items: start; color: var(--muted); font: var(--type-small); }
+.gallery-notes p { margin: 0; }
+.gallery-notes p:first-child { white-space: nowrap; }
+.gallery-notes p:last-child { max-width: 390px; }
+.gallery-notes span { margin: 0 7px; }
 .no-js { font: var(--type-summary); }
 @media (max-width: 920px) {
   main { padding: 0 28px; }
@@ -91,8 +92,8 @@ footer span { margin: 0 7px; }
   #description { min-height: 0; }
   .motion-note, .sources { margin: 0; }
   .downloads { margin-top: 0; padding-top: 18px; }
-  footer { margin-top: 34px; display: block; }
-  footer p:first-child { white-space: normal; margin-bottom: 9px; }
+  .gallery-notes { margin-top: 34px; display: block; }
+  .gallery-notes p:first-child { white-space: normal; margin-bottom: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }

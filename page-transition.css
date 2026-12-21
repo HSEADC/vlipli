@@ -57,12 +57,11 @@
 .page-transition-paper {
   position: fixed;
   inset: 0;
-  background: var(--paper);
+  background: var(--paper-base);
   pointer-events: none;
 }
 
 [data-page-transition] [data-page-offscreen] { visibility: hidden; }
-[data-page-transition] .S_SiteHeader { transition: none; }
 [data-page-transition] .S_SiteFooter[data-page-piece] { z-index: -1; }
 
 [data-page-transition] .review-stage[data-page-piece]::before {
@@ -70,7 +69,7 @@
   position: absolute;
   z-index: -1;
   inset: var(--page-portrait-paper);
-  background: var(--paper);
+  background: var(--paper-base);
 }
 
 @media (width < 60rem) {

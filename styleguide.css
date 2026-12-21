@@ -53,7 +53,7 @@
 }
 
 .styleguide-paper { grid-column: 9 / -1; }
-.styleguide-paper figure { margin-block-start: 1.5rem; padding: 1rem; box-shadow: var(--paper-shadow-card); }
+.styleguide-paper figure { margin-block-start: 1.5rem; padding: 1rem; background: var(--paper); box-shadow: var(--paper-shadow-card); }
 .styleguide-paper img { display: block; width: min(100%, 22rem); height: auto; margin-inline: auto; }
 .styleguide-paper figcaption { margin-block-start: .5rem; text-align: center; }
 
@@ -91,7 +91,7 @@
 .styleguide-swatch--paper { background: var(--paper); }
 .styleguide-swatch--ink { background: var(--ink); }
 .styleguide-swatch--shadow { background: rgb(var(--paper-shadow-color)); }
-.styleguide-swatch--footer { background: var(--footer-background); }
+.styleguide-swatch--base { background: var(--paper-base); }
 .styleguide-swatches code { display: block; }
 
 .styleguide-shadows li {
@@ -103,8 +103,6 @@
 .styleguide-shadows li:nth-child(3) { box-shadow: var(--paper-shadow-banner); }
 .styleguide-shadows li:nth-child(4) { box-shadow: var(--paper-shadow-fold); }
 .styleguide-shadows li:nth-child(5) {
-  background: var(--footer-background);
-  color: var(--paper);
   box-shadow: var(--paper-shadow-footer);
 }
 

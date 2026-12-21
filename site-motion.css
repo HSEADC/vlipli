@@ -4,17 +4,6 @@
   --motion-card-time: 380ms;
 }
 
-.S_SiteHeader[data-scroll-header] {
-  transition: translate var(--motion-header-time) var(--motion-paper);
-}
-
-.S_SiteHeader[data-withdrawn]:not(:focus-within) {
-  translate: 0 calc(-100% - 9px);
-  pointer-events: none;
-}
-
-.S_SiteHeader[data-scroll-header]:focus-within { transition: none; }
-
 @keyframes card-arrival {
   from { opacity: .8; transform: translateY(var(--motion-card-offset, .625rem)); }
   to { opacity: 1; transform: translateY(0); }
@@ -38,8 +27,4 @@
     animation-name: paper-settle;
     animation-duration: 480ms;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .S_SiteHeader[data-scroll-header] { transition: none; }
 }

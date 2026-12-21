@@ -71,8 +71,6 @@
 }
 
 @media (width >= 60rem) and (height > 33rem) {
-  /* The title keeps its place under the moving masthead. The sheet covers the space above it. */
-  .review-heading::before { inset-block-start: calc(-1 * var(--review-masthead-height)); }
   /* The full sheet releases the sticky portrait when its lower edge reaches the spread's edge. */
   .review-stage {
     block-size: 100svh;

@@ -1,0 +1,83 @@
+:root {
+  --paper-shadow-footer: inset 0 4px 8px -4px rgb(var(--paper-shadow-color) / 32%);
+}
+
+.S_SiteFooter {
+  --footer-inset: clamp(1rem, 1.6vw, 1.5rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  min-block-size: clamp(12rem, 19vw, 21rem);
+  margin-inline: calc(-1 * var(--page-gutter-start, 0px)) calc(-1 * var(--page-gutter-end, 0px));
+  padding-inline: var(--page-gutter-start, 1rem) var(--page-gutter-end, 1rem);
+  padding-block: var(--footer-inset) max(var(--footer-inset), env(safe-area-inset-bottom, 0px));
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--paper-shadow-footer);
+}
+
+.S_SiteFooter .text-button {
+  --action-padding-block: clamp(.375rem, .5vw, .5rem);
+  min-block-size: 2rem;
+  font-size: clamp(1rem, 1.75vw, 1.5rem);
+  line-height: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.C_FooterLinks {
+  grid-area: 1 / 1 / 2 / 5;
+  place-self: center start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0px, 1vw - .7rem, .5rem);
+  pointer-events: none;
+}
+
+.C_FooterLinks a { pointer-events: auto; }
+
+.A_FooterLogo {
+  grid-area: 1 / 5 / 2 / 9;
+  place-self: center;
+  inline-size: min(100%, clamp(8rem, 17vw, 19rem));
+}
+
+.A_FooterLogo img { display: block; inline-size: 100%; block-size: auto; }
+.A_FooterLogo:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .A_FooterLogo:hover { rotate: -3deg; }
+}
+
+.C_FooterActions {
+  grid-area: 1 / 9 / 2 / -1;
+  place-self: end;
+  display: flex;
+  align-items: center;
+}
+
+.A_FooterPause[hidden],
+.A_FooterPause:not([data-paused]) .A_FooterPause__icon path:last-child,
+.A_FooterPause[data-paused] .A_FooterPause__icon path:first-child { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the same space so changing this setting doesn't reposition the figures. */
+  .A_FooterPause { visibility: hidden; }
+}
+
+.C_FooterPassers {
+  position: absolute;
+  inset: .375rem env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.C_FooterPassers .paper-passer { inset: 0 auto auto 0; }
+
+@media (width < 34rem) {
+  .C_FooterLinks { grid-column-end: 8; }
+  .A_FooterLogo { grid-column: 8 / -1; place-self: start end; inline-size: min(100%, 7rem); }
+  .C_FooterActions { grid-column: 8 / -1; }
+  .A_FooterPause { min-inline-size: 2.25rem; min-block-size: 2.25rem; }
+}

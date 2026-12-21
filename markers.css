@@ -1,6 +1,7 @@
 .marker-highlight,
 .A_MarkerTag {
   --marker-wash: #FFE68A;
+  mix-blend-mode: multiply;
   color: var(--ink);
   background-color: transparent;
   background-image: url("./graphics/markers/ink-highlight.svg"),

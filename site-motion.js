@@ -3,6 +3,7 @@ import { mountCardMarkers } from './card-marker.js';
 import { mountCatalog } from './catalog.js';
 import { mountDoodles } from './doodles.js';
 import { mountPaperClay } from './paper-clay.js';
+import { mountFooterPassers } from './footer-passers.js';
 import { mountSiteClock } from './site-clock.js';
 import { mountHeaderSearch } from './site-search.js';
 import { mountPageTransition } from './page-transition.js';
@@ -46,47 +47,12 @@ if (masthead) {
   mountHeaderSearch(masthead, syncControlMarkers);
   syncControlMarkers?.();
 
-  let lastScroll = Math.max(0, scrollY);
-  let turnAt = lastScroll;
-  let direction = 0;
-  let pendingFrame = 0;
   const root = document.documentElement;
   const articleHeading = document.querySelector('.review-heading');
-
-  masthead.dataset.scrollHeader = '';
 
   function measureHeadings() {
     root.style.setProperty('--site-masthead-size', `${masthead.offsetHeight}px`);
     if (articleHeading) root.style.setProperty('--article-masthead-size', `${articleHeading.offsetHeight}px`);
-  }
-
-  function showMasthead() {
-    delete masthead.dataset.withdrawn;
-    turnAt = lastScroll;
-  }
-
-  function trackScroll() {
-    pendingFrame = 0;
-    if (root.dataset.pageTransition) return;
-    const top = Math.max(0, scrollY);
-    const step = Math.sign(top - lastScroll);
-
-    if (step && step !== direction) {
-      turnAt = lastScroll;
-      direction = step;
-    }
-
-    lastScroll = top;
-    const threshold = innerHeight * 0.3;
-    if (top < threshold || masthead.hasAttribute('data-search-open') || masthead.contains(document.activeElement) || turnAt - top >= 12) {
-      showMasthead();
-    } else if (direction > 0 && (turnAt < threshold || top - turnAt >= 12)) {
-      masthead.dataset.withdrawn = '';
-    }
-  }
-
-  function onScroll() {
-    if (!pendingFrame) pendingFrame = requestAnimationFrame(trackScroll);
   }
 
   measureHeadings();
@@ -95,14 +61,6 @@ if (masthead) {
     sizes.observe(masthead);
     if (articleHeading) sizes.observe(articleHeading);
   }
-
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll, { passive: true });
-  addEventListener('pointermove', (event) => {
-    if (root.dataset.pageTransition) return;
-    if (event.pointerType === 'mouse' && event.clientY <= 18 && masthead.hasAttribute('data-withdrawn')) showMasthead();
-  }, { passive: true });
-  masthead.addEventListener('focusin', showMasthead);
 }
 
 if ('IntersectionObserver' in window && !motionPreference.matches) {
@@ -134,6 +92,7 @@ if ('IntersectionObserver' in window && !motionPreference.matches) {
 // all page modules have run, independently of the bundler's chunk order.
 document.addEventListener('DOMContentLoaded', () => {
   mountDoodles();
+  mountFooterPassers(motionPreference);
   const preparePaperClay = paper && mountPaperClay(paper, motionPreference);
   mountPageTransition(motionPreference, preparePaperClay);
 }, { once: true });

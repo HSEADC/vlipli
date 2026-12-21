@@ -150,8 +150,6 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
     }
     panel.inert = false;
     panel.dataset.open = '';
-    masthead.dataset.searchOpen = '';
-    delete masthead.dataset.withdrawn;
     for (const toggle of toggles) toggle.setAttribute('aria-expanded', 'true');
     if (focusInput) query.focus({ preventScroll: true });
     updateResults(restoreLink);
@@ -169,7 +167,6 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
     function finish() {
       if (revision !== closing || isOpen()) return;
       panel.hidden = true;
-      delete masthead.dataset.searchOpen;
     }
 
     const transitions = [form, results].flatMap((element) => element.getAnimations?.() ?? []);

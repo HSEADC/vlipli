@@ -330,8 +330,6 @@
   --picker-ring-size: clamp(37.5rem, 158vw, 42rem);
   --picker-art-size: calc(var(--picker-ring-size) / .83);
   position: relative;
-  z-index: 2;
-  isolation: isolate;
   align-items: center;
   min-block-size: max(90svh, var(--picker-ring-size));
   margin-inline: calc(-1 * var(--page-gutter-start)) calc(-1 * var(--page-gutter-end));
@@ -343,6 +341,7 @@
 .O_PickerEntry__art {
   position: absolute;
   inset: 0;
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 
