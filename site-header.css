@@ -2,7 +2,6 @@
   color-scheme: light;
   overscroll-behavior-y: none;
   --paper: #fff;
-  --paper-base: var(--paper) url("./graphics/paper.svg") repeat;
   background: var(--paper);
   --ink-rgb: 11 10 23; /* #0B0A17 */
   --ink: rgb(var(--ink-rgb));

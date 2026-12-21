@@ -5,7 +5,7 @@
 :root { --muted: var(--ink-muted); --line: var(--ink-rule); --soft: var(--ink-wash); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { background: var(--paper-base); scroll-padding-block-start: calc(var(--site-masthead-size, var(--site-header-height)) + .75rem); }
+html { background: var(--paper); scroll-padding-block-start: calc(var(--site-masthead-size, var(--site-header-height)) + .75rem); }
 body { margin: 0; color: var(--ink); font: var(--type-reading); }
 a { color: inherit; text-underline-offset: .2em; }
 button, input { font: inherit; }

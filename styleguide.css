@@ -116,7 +116,6 @@
 .styleguide-swatch--paper { background: var(--paper); }
 .styleguide-swatch--ink { background: var(--ink); }
 .styleguide-swatch--shadow { background: rgb(var(--paper-shadow-color)); }
-.styleguide-swatch--base { background: var(--paper-base); }
 .styleguide-swatches code { display: block; }
 
 .styleguide-shadows li {

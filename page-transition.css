@@ -57,7 +57,7 @@
 .page-transition-paper {
   position: fixed;
   inset: 0;
-  background: var(--paper-base);
+  background: var(--paper);
   pointer-events: none;
 }
 
@@ -69,7 +69,7 @@
   position: absolute;
   z-index: -1;
   inset: var(--page-portrait-paper);
-  background: var(--paper-base);
+  background: var(--paper);
 }
 
 @media (width < 60rem) {

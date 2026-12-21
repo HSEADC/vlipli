@@ -89,21 +89,6 @@ button, a { touch-action: manipulation; }
   isolation: isolate;
 }
 
-/* Keep one continuous sheet behind the ink and clay, including both gutters. */
-:root:not([data-page-transition]) .W_PageShell > main::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  background: var(--paper-base);
-  pointer-events: none;
-}
-
-/* A clay scene has its own stacking context inside the page margins. */
-:root:not([data-page-transition]) .W_PageShell > main[data-paper-clay]::before {
-  inset-inline: calc(-1 * var(--page-gutter-start)) calc(-1 * var(--page-gutter-end));
-}
-
 .W_PaperSurface { background: var(--paper); }
 .W_PaperSurface--card { box-shadow: var(--paper-shadow-card); }
 
