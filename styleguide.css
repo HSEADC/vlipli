@@ -1,7 +1,11 @@
 @import "./marker-note.css";
 
+.review-shell {
+  --guide-nav-height: 3rem;
+  --review-anchor-offset: calc(var(--review-masthead-height) + var(--guide-nav-height) + 1rem);
+}
+
 .styleguide-layout {
-  --review-anchor-offset: calc(var(--review-masthead-height) + 1rem);
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
@@ -9,15 +13,36 @@
   padding-block: clamp(2rem, 5vw, 6rem);
 }
 
-.styleguide-layout > :is(header, section) { scroll-margin-block-start: var(--review-anchor-offset); }
+.styleguide-layout :is(a, button, input, [tabindex]) { scroll-margin-block-start: var(--review-anchor-offset); }
 .styleguide-layout > header, .styleguide-grid, .styleguide-search { grid-column: 1 / -1; }
 .styleguide-type > p, .styleguide-grid p { margin-block-start: .5rem; line-height: 1.5; }
 .styleguide-nav {
+  position: sticky;
+  inset-block-start: var(--review-masthead-height);
+  z-index: 3;
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  block-size: var(--guide-nav-height);
+  margin-inline: calc(-1 * var(--page-gutter-start)) calc(-1 * var(--page-gutter-end));
+  padding-inline: var(--page-gutter-start) var(--page-gutter-end);
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: .5rem;
-  margin-block-start: .5rem;
+  background: var(--paper);
+  box-shadow: var(--paper-shadow-contact);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--page-gutter-start) var(--page-gutter-end);
+  scrollbar-width: none;
 }
+.styleguide-nav .text-button {
+  flex: none;
+  white-space: nowrap;
+  font-size: clamp(1rem, 1.4vw, 1.5rem);
+  line-height: 1.5rem;
+}
+.styleguide-nav .text-button:focus-visible { outline-offset: -2px; }
 .styleguide-search .catalog-form { max-inline-size: 46rem; margin-block: 1rem; }
 .styleguide-type { grid-column: 1 / 8; }
 
@@ -153,7 +178,6 @@
 .styleguide-markers {
   grid-column: 1 / -1;
   max-inline-size: 72rem;
-  scroll-margin-block-start: calc(var(--site-masthead-size, 0px) + 1rem);
 }
 
 .styleguide-markers > p {
@@ -241,7 +265,6 @@
 .styleguide-marker-system {
   grid-column: 1 / -1;
   max-inline-size: 72rem;
-  scroll-margin-block-start: calc(var(--site-masthead-size, 0px) + 1rem);
 }
 
 .styleguide-marker-system h3 { margin: 0; }
