@@ -2,9 +2,8 @@
   color-scheme: light;
   overscroll-behavior-y: none;
   --paper: #fff;
-  --paper-tone: #fcfaf5;
-  --paper-base: var(--paper-tone) url("./graphics/paper.svg") repeat;
-  background: var(--paper-tone);
+  --paper-base: var(--paper) url("./graphics/paper.svg") repeat;
+  background: var(--paper);
   --ink-rgb: 11 10 23; /* #0B0A17 */
   --ink: rgb(var(--ink-rgb));
   --ink-muted: rgb(var(--ink-rgb) / 70%);
