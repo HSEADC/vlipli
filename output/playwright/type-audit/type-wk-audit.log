@@ -1,9 +1,0 @@
-### Result
-["webkit",33,[390,1440],[]]
-### Ran Playwright code
-```js
-// Run code from output/playwright/type-audit/audit.js
-```
-### Page
-- Page URL: http://127.0.0.1:4364/stories/keep-in-touch.html
-- Page Title: Что написать другу после долгого перерыва — Влипли

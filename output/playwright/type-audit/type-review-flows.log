@@ -1,9 +1,0 @@
-### Result
-["chromium",[1440,"",672],[390,"stories/stone.html",450],[320,"search.html?q=слово",194],[768,"about.html",362],[390,"articles.html",159],[1440,"motion.html",692],"Как найти дома вещь с историей — Влипли","UI-кит — Влипли"]
-### Ran Playwright code
-```js
-// Run code from output/playwright/type-audit/flows.js
-```
-### Page
-- Page URL: http://127.0.0.1:4364/styleguide.html
-- Page Title: UI-кит — Влипли

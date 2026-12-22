@@ -1,9 +1,0 @@
-### Result
-[[1280,1280,12,0],[1280,1280,3,0],[390,390,12,0],[390,390,3,0]]
-### Ran Playwright code
-```js
-// Run code from output/playwright/type-audit/view.js
-```
-### Page
-- Page URL: http://127.0.0.1:4367/compare.html
-- Page Title: Влипли · Тексты на карточках

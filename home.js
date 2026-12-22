@@ -1,4 +1,4 @@
-import { mountDecorativeLoop } from './thicket-wall.js';
+import { mountDecorativeLoop } from './decorative-loop.js';
 import { createFeatureWheel } from './feature-wheel.js';
 import { updateHomeEdition } from './home-edition.js';
 import { bindWords } from './typography.js';

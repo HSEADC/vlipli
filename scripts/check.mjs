@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { materials } from '../content/catalog.mjs';
 import { pages, renderPage } from '../vite.config.js';
 import { renderStories } from './render-stories.mjs';
@@ -66,22 +68,39 @@ for (const [page, html] of pageContents) {
 }
 
 if (!checkBuild) {
-  for (const file of ['style.css', 'doodles.css', 'doodles.js', 'marker-ink.js', 'site-header.css', 'ui-controls.css', 'typography.css', 'plant-review.css', 'home.css', 'paper-clay.css', 'articles.css', 'friends.css', 'motion.css', 'site-motion.css', 'page-transition.css', 'app.js', 'home.js', 'paper-clay.js', 'paper-passers.js', 'paper-space.js', 'site-motion.js', 'site-clock.js', 'thicket-wall.js', 'motion.js', 'motion-transport.js', 'passersby.css', 'passersby.js']) {
-    const content = await readFile(new URL(file, root), 'utf8');
-    assert(!/figma\.com\/api\/mcp\/asset|\/Users\/|\.\.\/\.\.\//.test(content), `External project dependency in ${file}`);
-    for (const [, path] of content.matchAll(/\burl\("\/([^"]+)"\)/g)) localFiles.add(path);
+  for (const dir of ['./', 'scripts/', 'content/']) {
+    const folder = new URL(dir, root);
+    for (const name of await readdir(folder)) {
+      if (!/\.(?:css|m?js)$/.test(name)) continue;
+      const file = new URL(name, folder);
+      const source = await readFile(file, 'utf8');
+      if (dir === './') {
+        assert(!/figma\.com\/api\/mcp\/asset|\/Users\/|\.\.\/\.\.\//.test(source), 'External project dependency in ' + name);
+      }
+      if (name.endsWith('.css')) {
+        for (const [, path] of source.matchAll(/\burl\(["']?\/?([^"')]+)["']?\)/g)) {
+          localFiles.add(path);
+        }
+      } else {
+        execFileSync(process.execPath, ['--check', fileURLToPath(file)], { stdio: 'inherit' });
+      }
+    }
   }
 }
 
-localFiles.add('assets/passersby/lesha.webp');
+// These files are requested by JavaScript after the page has loaded.
+localFiles.add('assets/passersby/lesha-press.webp');
+const manifest = JSON.parse(await readFile(new URL('motion/manifest.json', assets), 'utf8'));
+for (const { id, files } of manifest.plants) {
+  for (const name of ['poster.jpg', ...Object.keys(files)]) localFiles.add(`assets/motion/${id}/${name}`);
+  for (const pose of manifest.sequence) {
+    localFiles.add(`assets/motion/${id}/frames/${String(pose).padStart(3, '0')}.jpg`);
+  }
+}
+
 for (const path of localFiles) {
   const file = path.startsWith('assets/') ? new URL(path.slice('assets/'.length), assets) : new URL(path, root);
   assert((await stat(file)).size > 0, `Missing or empty file: ${path}`);
-}
-
-const manifest = JSON.parse(await readFile(new URL('motion/manifest.json', assets), 'utf8'));
-for (const plant of manifest.plants) {
-  for (const name of ['poster.jpg', ...Object.keys(plant.files)]) assert((await stat(new URL(`motion/${plant.id}/${name}`, assets))).size > 0);
 }
 
 console.log(`Проверены ${checkBuild ? 'страницы сборки в /Chinatown/' : 'страницы проекта'} (${pages.length}), локальные ресурсы (${localFiles.size}), ссылки, якоря и манифест анимаций.`);

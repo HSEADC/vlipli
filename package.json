@@ -1,5 +1,5 @@
 {
-  "name": "cvetuli",
+  "name": "vlipli",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,10 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "node --check app.js && node --check styleguide.js && node --check home.js && node --check catalog.js && node --check pick.js && node --check card-marker.js && node --check paper-clay.js && node --check paper-passers.js && node --check site-motion.js && node --check page-transition.js && node --check page-transition-start.js && node --check site-clock.js && node --check scripts/render-stories.mjs && node --check thicket-wall.js && node --check motion.js && node --check motion-transport.js && node --check passersby.js && node --check scripts/serve.mjs && node --check scripts/build.mjs && node --check scripts/render-motion.mjs && node --check scripts/check-motion.mjs && node --check scripts/inspect-motion.mjs && node scripts/check.mjs && node --test tests/*.test.mjs",
-    "motion:render": "node scripts/render-motion.mjs",
-    "motion:check": "node scripts/check-motion.mjs",
-    "motion:inspect": "node scripts/inspect-motion.mjs"
+    "check": "node scripts/check.mjs && node --test tests/*.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

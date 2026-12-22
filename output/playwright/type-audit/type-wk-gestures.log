@@ -1,9 +1,0 @@
-### Result
-["webkit",{"reduce":false,"swipe":1,"reverse":0,"keyboard":true,"zoom":true,"radio":true},{"reduce":true,"swipe":1,"reverse":0,"keyboard":true,"zoom":true,"radio":true}]
-### Ran Playwright code
-```js
-// Run code from output/playwright/type-audit/gestures.js
-```
-### Page
-- Page URL: http://127.0.0.1:4364/friends.html
-- Page Title: Подборки друзей — Влипли

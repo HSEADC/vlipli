@@ -1,9 +1,0 @@
-### Result
-[]
-### Ran Playwright code
-```js
-// Run code from output/playwright/type-audit/sizes.js
-```
-### Page
-- Page URL: http://127.0.0.1:4364/about.html
-- Page Title: О проекте — Влипли

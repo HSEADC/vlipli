@@ -1,8 +1,0 @@
-Use case: precise-object-edit. Edit the attached photograph of three plasticine percentage bars for a presentation. Make just ONE addition. Under each of the existing large percentages, add a SECOND, MUCH SMALLER line in hand-rolled white clay showing the number of people. Keep all three existing bold percentages, intact and fully legible, at their current size. The percentages are the primary focus.
-
-Exact reading on the left purple bar: large "57%" with small "13/23" directly underneath.
-Exact reading on the middle purple bar: large "65%" with small "15/23" directly underneath.
-Exact reading on the right orange bar: large "74%" with small "17/23" directly underneath.
-Every small line must end with /23. Each small line is centered horizontally on its own colored slab and sits about 40 pixels below the large label on that slab, following the steps of the chart. The smaller characters are about ONE THIRD the height of the big white characters. Use slim, smooth, hand-shaped white plasticine cords pressed onto the colored bars, carefully shaped into four distinct small digits and a forward slash with the same handmade quality as the big numbers. Leave ample uninterrupted colored clay below each pair of labels. No other markings, no parentheses, no separator rules.
-
-Preserve the exact original bars, base alignment, widths, height differences, gaps, clay colors, rubbed textures and raised white numerals. Keep the genuine transparent alpha around and between forms in a wide landscape PNG, with all objects fully in frame and a little transparent margin. The clay is opaque. Preserve the overhead 90-degree camera, matte relief and soft short contact shadows directly below the clay from a softbox at top center.

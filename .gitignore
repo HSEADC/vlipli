@@ -1,9 +1,21 @@
+node_modules/
 dist/
 .DS_Store
-node_modules/
-backups/
+.env
+.env.*
+!.env.example
+
+# HTML, который Vite собирает из материалов
 /stories/
+/object-friend.html
+
+# Локальные материалы и отчёты
+/artwork/
+/backups/
 /deliverables/
-/docs/handoff-2026-11-26.txt
-/opencode.jsonc
-/opencode.jsonc.backup.*
+/output/
+/portfolio/
+/.playwright-cli/
+/docs/
+/AGENTS.md
+/opencode.jsonc*
