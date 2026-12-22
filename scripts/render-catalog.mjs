@@ -176,8 +176,8 @@ function catalog(page) {
     : materials.filter(({ kind }) => (kind === 'article') === articles);
   const title = search ? 'Поиск по «Влипли»' : articles ? 'Статьи' : 'Подборки друзей';
   const intro = search ? 'Ищи по заголовкам, анонсам и тегам.' : articles
-    ? 'Что сказать, как встретиться и какие занятия можно предложить друг другу.'
-    : 'Вещи, растения и выдуманные герои. У каждого есть характер и затея на двоих.';
+    ? 'Как заговорить первым, куда позвать друга и чем заняться вдвоём.'
+    : 'С бумажной лягушкой можно отрепетировать разговор, а с ракушкой — помолчать.';
   return `<header class="catalog-heading">
         <h1 class="display-title">${title}</h1>
         <!-- doodle:${search ? 'plane' : articles ? 'chat' : 'mittens'} -->

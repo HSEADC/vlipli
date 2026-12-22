@@ -14,7 +14,11 @@
 }
 
 .styleguide-layout :is(a, button, input, summary, [tabindex]) { scroll-margin-block-start: var(--review-anchor-offset); }
-.styleguide-grid p { margin-block-start: .5rem; line-height: 1.5; }
+:is(.styleguide-grid, .styleguide-controls, .styleguide-markers, .styleguide-marker-system, .styleguide-search, .styleguide-components) > p {
+  max-inline-size: 66ch;
+  margin-block-start: .5rem;
+  line-height: 1.5;
+}
 .styleguide-nav {
   position: sticky;
   inset-block-start: var(--review-masthead-height);
@@ -335,12 +339,6 @@
   margin: 0;
 }
 
-.styleguide-controls > p {
-  margin-block-start: .5rem;
-  max-inline-size: 62ch;
-  line-height: 1.5;
-}
-
 .styleguide-button-states {
   display: flex;
   flex-wrap: wrap;
@@ -365,12 +363,6 @@
 .styleguide-markers__friend .marker-note img {
   inline-size: min(100%, 14.25rem);
   block-size: auto;
-}
-
-.styleguide-markers > p {
-  margin-block-start: .5rem;
-  max-inline-size: 66ch;
-  line-height: 1.5;
 }
 
 .styleguide-markers__sheet {
@@ -450,7 +442,6 @@
 .styleguide-markers__rules dd { margin: .25rem 0 0; max-inline-size: 49ch; line-height: 1.5; }
 
 .styleguide-marker-system h3 { margin: 0; }
-.styleguide-marker-system > p { margin-block-start: .5rem; max-inline-size: 66ch; line-height: 1.5; }
 
 .marker-palette,
 .marker-doodle-list {
@@ -513,11 +504,10 @@
 .styleguide-grid-overlay span { border-inline-start: 1px solid var(--ink); }
 .styleguide-grid-overlay span:last-child { border-inline-end: 1px solid var(--ink); }
 
-.styleguide-components > p { margin-block: .5rem 1rem; line-height: 1.5; }
-
 .styleguide-banner {
   --feature-padding: clamp(1rem, 1.25vw, 1.5rem);
   inline-size: min(100%, 78rem);
+  margin-block-start: 1rem;
   margin-inline: auto;
 }
 

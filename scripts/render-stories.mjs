@@ -68,13 +68,16 @@ ${cards}
 }
 
 function renderCompanion(story, base) {
-  const { title, lead, opening, caption, sections, cover, related, facts, together, excerpt = [lead] } = story;
+  const { title, opening, caption, sections, cover, related, facts, together, excerpt = [] } = story;
   const [image, width, height, alt] = cover;
   const overview = facts.map((fact, index) => `            <li>
               <img src="/images/plant-review/${factIcons[index]}" width="64" height="64" alt="">
               <p class="display-title">${escapeHtml(fact)}</p>
             </li>`).join('\n');
-  const preview = excerpt.map((text, index) => `              ${renderParagraph(text, index === 0 ? 'ℬ' : '¶')}`).join('\n');
+  const preview = excerpt.length ? `
+            <div class="review-excerpt">
+${excerpt.map((text, index) => `              ${renderParagraph(text, index === 0 ? 'ℬ' : '¶')}`).join('\n')}
+            </div>` : '';
 
   return `      <main class="plant-review companion-review" data-paper-clay="review" id="story" aria-labelledby="story-title">
         <header class="review-heading">
@@ -100,10 +103,7 @@ ${overview}
 
           <section class="review-intro" aria-labelledby="intro-title">
             <h2 class="review-section-title" id="intro-title">Узнать поближе</h2>
-            <p class="body-large companion-review__lead" id="review-lead">${formatText(opening)}</p>
-            <div class="review-excerpt">
-${preview}
-            </div>
+            <p class="body-large companion-review__lead" id="review-lead">${formatText(opening)}</p>${preview}
             <div class="review-care__body" id="full-article" tabindex="-1">
 ${renderSections(together ? [...sections, ['Попробуй вместе', together]] : sections, false)}
             </div>
