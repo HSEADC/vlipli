@@ -1,6 +1,6 @@
 import { pressDurations } from './clay-press.js';
 import { bindWords } from './typography.js';
-import { measureRouteBlockers, overlaps, paperCrossings, paperRect, paperRouteBlockers, paperTextLines } from './paper-space.js';
+import { measureRouteBlockers, overlaps, paperCrossings, paperRect, paperRouteBlockers, paperTextLines, passerCards } from './paper-space.js';
 
 const encounterChance = 0.25;
 const readingDelay = 1600;
@@ -35,6 +35,7 @@ function revealPasser() {
   const bounds = surface.getBoundingClientRect();
   const origin = { top: bounds.top, left: 0, width: document.documentElement.clientWidth, height: bounds.height };
   const blockers = paperRouteBlockers(surface);
+  const cards = surface.querySelectorAll(passerCards);
 
   function obstacles(frame) {
     const marks = [...surface.querySelectorAll('.paper-clay__mark')]
@@ -44,6 +45,7 @@ function revealPasser() {
 
   const masthead = document.querySelector('.S_SiteHeader')?.getBoundingClientRect();
   const lanes = paperCrossings(origin, obstacles(origin), paperTextLines(surface, origin), {
+    cards: measureRouteBlockers(cards, origin),
     wanted: Math.round(Math.max(84, Math.min(origin.width * .08, 112))), minimum: 32, random: Math.random,
     from: Math.max(0, masthead?.bottom ?? 0) + 4 - origin.top, to: innerHeight - 12 - origin.top,
   });
@@ -56,7 +58,7 @@ function revealPasser() {
   const anchor = document.createElement('span');
   const scene = document.createElement('div');
   const travelsLeft = preview || Math.random() < 0.5;
-  const start = (origin.width - lane.size) * (.36 + Math.random() * .28);
+  const start = lane.stop;
   const rise = lane.rise * .4 * (Math.random() < .5 ? -1 : 1);
   const enterTime = (travelsLeft ? origin.width - start : start + lane.size) / 210;
   layer.className = 'passer-layer';
@@ -74,26 +76,27 @@ function revealPasser() {
   scene.style.setProperty('--passer-enter-cycles', Math.max(1, Math.floor(enterTime / .66)));
   scene.style.setProperty('--passer-exit-time', `${(travelsLeft ? start + lane.size : origin.width - start) / 210}s`);
   scene.innerHTML = `
-    <div class="passer__body">
-      <button class="passer__trigger" type="button" tabindex="-1" aria-label="Лёша" aria-expanded="false" aria-controls="passer-message">
-        <span class="passer__pose" aria-hidden="true">
-          <img src="./assets/passersby/lesha-press.webp" width="640" height="320" alt="" decoding="async">
-        </span>
-        <span class="text-button passer__name" aria-hidden="true" hidden>Лёша</span>
-      </button>
-      <div class="passer__message" id="passer-message" hidden>
-        <p>${bindWords('Я Лёша. Меня принесли с прогулки, а потом связали шарф.')}</p>
-        <a class="A_TextButton text-button" href="./stories/stone.html">${bindWords('Познакомиться с Лёшей')} <span aria-hidden="true">↗</span></a>
-        <button class="A_IconButton passer__close" type="button" aria-label="Закрыть реплику">×</button>
-      </div>
-    </div>`;
-  layer.append(anchor, scene);
+    <button class="passer__trigger" type="button" tabindex="-1" aria-label="Лёша" aria-expanded="false" aria-controls="passer-message">
+      <span class="passer__pose" aria-hidden="true">
+        <img src="./assets/passersby/lesha-press.webp" width="640" height="320" alt="" decoding="async">
+      </span>
+      <span class="text-button passer__name" aria-hidden="true" hidden>Лёша</span>
+    </button>`;
+  // Keep the speech card outside the animated stone's stacking context.
+  const message = document.createElement('div');
+  message.className = 'passer__message';
+  message.id = 'passer-message';
+  message.hidden = true;
+  message.innerHTML = `
+    <p>${bindWords('Я Лёша. Меня принесли с прогулки, а потом связали шарф.')}</p>
+    <a class="A_TextButton text-button" href="./stories/stone.html">${bindWords('Познакомиться с Лёшей')} <span aria-hidden="true">↗</span></a>
+    <button class="A_IconButton passer__close" type="button" aria-label="Закрыть реплику">×</button>`;
+  layer.append(anchor, scene, message);
   surface.classList.add('passer-page');
   surface.append(layer);
 
   const trigger = scene.querySelector('.passer__trigger');
-  const message = scene.querySelector('.passer__message');
-  const close = scene.querySelector('.passer__close');
+  const close = message.querySelector('.passer__close');
   const art = scene.querySelector('.passer__pose');
   const image = art.querySelector('img');
   let press;
@@ -109,12 +112,13 @@ function revealPasser() {
     if (message.hidden) return;
 
     const stone = trigger.getBoundingClientRect();
-    const viewportWidth = document.documentElement.clientWidth;
-    const centered = stone.left + (stone.width - message.offsetWidth) / 2;
-    const left = Math.max(12, Math.min(centered, viewportWidth - message.offsetWidth - 12));
-    message.style.setProperty('--passer-message-offset', `${left - stone.left}px`);
-    const roomBelow = window.innerHeight - stone.bottom;
-    message.dataset.side = roomBelow < message.offsetHeight + 12 && stone.top > roomBelow ? 'above' : 'below';
+    const paper = layer.getBoundingClientRect();
+    const centered = stone.left - paper.left + (stone.width - message.offsetWidth) / 2;
+    const roomBelow = Math.min(innerHeight, paper.bottom) - stone.bottom;
+    const above = roomBelow < message.offsetHeight + 12 && stone.top - Math.max(0, paper.top) > roomBelow;
+    const top = above ? stone.top - message.offsetHeight - 4 : stone.bottom + 4;
+    message.style.left = `${Math.max(12, Math.min(centered, paper.width - message.offsetWidth - 12))}px`;
+    message.style.top = `${top - paper.top}px`;
   }
 
   function setMessageOpen(open) {
@@ -142,7 +146,7 @@ function revealPasser() {
     animation.onfinish = () => { if (press === animation) press = undefined; };
   });
   close.addEventListener('click', () => setMessageOpen(false));
-  scene.addEventListener('keydown', (event) => {
+  layer.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
 
     event.preventDefault();
@@ -155,7 +159,7 @@ function revealPasser() {
   function syncMotion() {
     const active = visible && !document.hidden;
     scene.dataset.inView = String(active);
-    scene.inert = !active && !scene.contains(document.activeElement);
+    layer.inert = !active && !layer.contains(document.activeElement);
     if (active) press?.play();
     else press?.pause();
   }
@@ -165,18 +169,21 @@ function revealPasser() {
   });
   observer.observe(anchor);
   document.addEventListener('visibilitychange', syncMotion);
-  scene.addEventListener('focusout', () => queueMicrotask(syncMotion));
+  layer.addEventListener('focusout', () => queueMicrotask(syncMotion));
 
+  const stop = { ...lane, x1: start, x2: start + lane.size };
   function checkCrossing() {
     const liveBounds = surface.getBoundingClientRect();
+    const frame = { top: liveBounds.top, left: 0 };
     if (motion.matches || origin.width !== document.documentElement.clientWidth || bounds.left !== liveBounds.left
-      || lane.y2 > liveBounds.height || obstacles({ top: liveBounds.top, left: 0 }).some((rect) => overlaps(rect, lane))) {
+      || lane.y2 > liveBounds.height || obstacles(frame).some((rect) => overlaps(rect, lane))
+      || measureRouteBlockers(cards, frame).some((rect) => overlaps(rect, stop))) {
       releasePasser();
     }
   }
   const sizes = new ResizeObserver(checkCrossing);
   sizes.observe(surface);
-  for (const element of blockers) sizes.observe(element);
+  for (const element of [...blockers, ...cards]) sizes.observe(element);
   window.addEventListener('resize', checkCrossing);
   motion.addEventListener('change', checkCrossing);
 
@@ -193,6 +200,9 @@ function revealPasser() {
     surface.dispatchEvent(new Event('stone-passer-end'));
   }
 
+  scene.addEventListener('animationstart', (event) => {
+    if (event.animationName === 'passer-exit') trigger.tabIndex = -1;
+  });
   scene.addEventListener('animationend', (event) => {
     if (event.animationName === 'passer-enter') trigger.tabIndex = 0;
     if (event.animationName === 'passer-exit') releasePasser();

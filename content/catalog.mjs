@@ -1,48 +1,66 @@
 import { stories } from './friend-stories.mjs';
 import { conversationStories } from './conversation-stories.mjs';
 
+// These four keys are also used by the longer prompts in the situation picker.
 export const articleSituations = [
-  ['start', 'Боюсь начать разговор'],
-  ['new-group', 'Я в новой компании'],
-  ['invite', 'Хочу пригласить кого-то встретиться'],
-  ['stay-in-touch', 'Хочу сохранить дружбу'],
+  ['new-group', 'Познакомиться'],
+  ['start', 'Поговорить'],
+  ['invite', 'Встретиться'],
+  ['stay-in-touch', 'Написать другу'],
 ];
 
-export const friendTags = [
+export const actionTags = [
+  ...articleSituations,
+  ['quiet', 'Побыть рядом'],
+  ['make-together', 'Смастерить'],
+  ['play', 'Поиграть'],
+  ['care', 'Позаботиться'],
+];
+
+export const companionTypes = [
   ['object', 'Вещь'],
   ['plant', 'Растение'],
-  ['make-together', 'Сделать вместе'],
-  ['conversation', 'Повод заговорить'],
+  ['imaginary', 'Выдуманный друг'],
 ];
 
-// Tags from different filters can share a meaning and a marker color.
 export const cardTagGroups = [
-  { title: 'Кто рядом', tone: 'sun', tags: ['object', 'plant'] },
-  { title: 'Совместные планы', tone: 'leaf', tags: ['make-together', 'invite'] },
-  { title: 'Разговор', tone: 'sky', tags: ['conversation', 'start'] },
-  { title: 'Дружба и компания', tone: 'rose', tags: ['new-group', 'stay-in-touch'] },
+  { title: 'Кто рядом', tone: 'sun', tags: companionTypes.map(([key]) => key) },
+  { title: 'Совместные планы', tone: 'leaf', tags: ['invite', 'make-together', 'play'] },
+  { title: 'Разговор', tone: 'sky', tags: ['start', 'stay-in-touch'] },
+  { title: 'Дружба и компания', tone: 'rose', tags: ['new-group', 'quiet', 'care'] },
 ];
 
 // Cards follow the filter order, regardless of how each story was tagged.
-export const tagLabels = new Map([...articleSituations, ...friendTags]);
+export const tagLabels = new Map([...actionTags, ...companionTypes]);
 const tagOrder = [...tagLabels.keys()];
 
 const classification = {
-  'first-words': ['start'],
+  'first-words': ['new-group', 'start'],
   'new-company': ['new-group', 'start'],
   'invite-someone': ['invite'],
   'keep-in-touch': ['stay-in-touch', 'invite'],
-  frog: ['object', 'conversation'],
-  'frog-question': ['start', 'new-group'],
-  'coat-pockets': ['stay-in-touch'],
-  weekend: ['invite', 'stay-in-touch'],
-  'object-friend': ['object', 'conversation'],
-  stone: ['object', 'conversation'],
-  'alarm-clock': ['object', 'make-together'],
-  seashell: ['object', 'conversation'],
+  letter: ['stay-in-touch', 'play'],
+  apartment: ['start'],
+  brick: ['play'],
+  teddy: ['quiet', 'care'],
+  sponge: ['make-together', 'play'],
+  sculpture: ['make-together'],
+  shadow: ['play'],
+  weekend: ['invite', 'play'],
+  'coat-pockets': ['stay-in-touch', 'start'],
+  'photo-album': ['make-together'],
+  'frog-question': ['start', 'play'],
+  'invisible-tea': ['quiet', 'play'],
+
+  'object-friend': ['object', 'start'],
+  stone: ['object', 'quiet'],
+  frog: ['object', 'start'],
+  'alarm-clock': ['object', 'quiet'],
+  seashell: ['object', 'quiet'],
   matchbox: ['object', 'make-together'],
-  'pocket-cloud': ['make-together', 'conversation'],
-  sock: ['object', 'make-together'],
+  'pocket-cloud': ['imaginary', 'make-together'],
+  sock: ['object', 'play'],
+  oxalis: ['plant', 'care'],
 };
 
 const conversationSlugs = new Set(conversationStories.map(({ slug }) => slug));
@@ -57,7 +75,6 @@ export const materials = [
     kind: 'friend', slug: 'oxalis', file: 'oxalis.html', title: 'Кислица треугольная',
     lead: 'Что заметить в листьях кислицы и как устроить ей место у окна.',
     cover: ['plant-review/oxalis-768.webp', 768, 768, ''],
-    tags: ['plant', 'conversation'],
   },
 ].map((story) => ({
   ...story,
@@ -65,3 +82,10 @@ export const materials = [
     .toSorted((a, b) => tagOrder.indexOf(a) - tagOrder.indexOf(b)),
   href: story.file ?? `stories/${story.slug}.html`,
 }));
+
+export function actionsFor(items) {
+  const available = new Set(items.flatMap(({ tags }) => tags));
+  return actionTags.filter(([key]) => available.has(key));
+}
+
+export const friendTagKeys = new Set(materials.filter(({ kind }) => kind !== 'article').flatMap(({ tags }) => tags));

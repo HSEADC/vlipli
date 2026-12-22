@@ -20,6 +20,18 @@ test('crossings span both edges and use the whole rectangle of each image as an 
   }
 });
 
+test('the stone crosses behind a card and stops where the entire button is exposed', () => {
+  const card = { x1: 195, x2: 400, y1: 0, y2: 900 };
+  const lanes = paperCrossings(paper, [], [], { ...settings, cards: [card] });
+  assert.ok(lanes.length);
+  for (const lane of lanes) {
+    assert.ok(overlaps(lane, card));
+    assert.ok(lane.stop >= 0 && lane.stop + lane.size <= card.x1);
+  }
+  const covered = { ...card, x1: 0 };
+  assert.deepEqual(paperCrossings(paper, [], [], { ...settings, cards: [covered] }), []);
+});
+
 test('a pinned image can rule out a crossing and the remaining lane fits in the visible window', () => {
   const portrait = { x1: 40, x2: 225, y1: 160, y2: 680 };
   assert.deepEqual(paperCrossings(paper, [portrait], [], { ...settings, from: 220, to: 680 }), []);
@@ -38,17 +50,28 @@ test('a shifted obstacle moves a live sprite to the nearest free row at its curr
   assert.equal(nearestFreeTop(actor, [rightSheet], 60, 420), actor.y1);
 });
 
-test('cards allow full-size foreground crossings, while small visitors need an exposed part of the sheet', () => {
-  for (const width of [320, 390, 768, 1440, 1920]) {
+test('only the caterpillar and moth cross a fully covered sheet, with the larger caterpillar on both axes', () => {
+  for (const [width, size, mothSize] of [[320, 289, 108], [390, 352, 108], [768, 440, 108], [1440, 602, 170], [1920, 704, 170]]) {
     const card = { x1: 0, x2: width, y1: 0, y2: 900 };
-    const { caterpillar, moth, ground } = passerLanes({ width, height: 900 }, [], { cards: [card] });
-    assert.ok(overlaps(caterpillar[0], card) && overlaps(moth[0], card));
-    assert.deepEqual(ground, []);
-    const size = caterpillar[0].size;
-    if (width < 400) assert.ok(Math.abs(size * .8 / width - 2 / 3) < .02);
-    else assert.ok(size >= 400 && size <= 640);
-    assert.ok(moth[0].size < size / 2);
+    for (const angled of [false, true]) {
+      const { caterpillar, moth, ground } = passerLanes({ width, height: 900 }, [], {
+        cards: [card], angled, random: () => .5,
+      });
+      assert.ok(overlaps(caterpillar[0], card) && overlaps(moth[0], card));
+      assert.deepEqual(ground, []);
+      assert.equal(Boolean(caterpillar[0].slant), angled);
+      assert.equal(caterpillar[0].size, size);
+      assert.equal(moth[0].size, mothSize);
+    }
   }
+});
+
+test('a half-width form lets small visitors pass behind it and over the introduction beside it', () => {
+  const form = { x1: 720, x2: 1416, y1: 0, y2: 400 };
+  const paths = passerLanes({ width: 1440, height: 400 }, [], { cards: [form], controls: [form] });
+  assert.ok(paths.ground.some((lane) => overlaps(lane, form)));
+  assert.deepEqual(paths.caterpillar, []);
+  assert.deepEqual(paths.moth, []);
 });
 
 test('a narrow clearance cannot shrink the caterpillar, but lets smaller passers duck behind cards', () => {

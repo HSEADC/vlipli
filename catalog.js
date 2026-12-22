@@ -4,6 +4,11 @@ function normalize(value) {
   return value.normalize('NFC').toLocaleLowerCase('ru').replaceAll('ё', 'е');
 }
 
+// Older links used a separate "conversation" key for friends.
+export function searchTagKey(key) {
+  return key === 'conversation' ? 'start' : key;
+}
+
 export function indexCatalog(results) {
   return [...results.querySelectorAll('[data-material]')].map((item) => ({
     item,
@@ -27,7 +32,7 @@ export function filterCatalog(entries, text, tags, scope = 'all') {
 }
 
 export function catalogStatus(count, hasFilters) {
-  if (count) return `Материалов: ${count}`;
+  if (count) return '';
   return bindWords(hasFilters
     ? 'Ничего не нашлось. Попробуй другое слово или измени фильтры.'
     : 'Ничего не нашлось. Попробуй другое слово.');
@@ -67,6 +72,7 @@ export function mountCatalog(syncControlMarkers) {
   if (!form) return;
 
   const query = form.elements.q;
+  const example = query.placeholder;
   const filters = [...form.querySelectorAll('input[name="tag"]')];
   const filterLabels = form.querySelectorAll('[data-marker-selection]');
   const status = form.querySelector('[data-catalog-status]');
@@ -78,11 +84,12 @@ export function mountCatalog(syncControlMarkers) {
   function render() {
     const url = new URL(location.href);
     const text = (url.searchParams.get('q') ?? '').slice(0, query.maxLength);
-    const active = url.searchParams.getAll('tag');
+    const active = url.searchParams.getAll('tag').map(searchTagKey);
     query.value = text;
     for (const filter of filters) filter.checked = active.includes(filter.value);
 
     const selected = filters.filter((filter) => filter.checked).map((filter) => filter.value);
+    query.placeholder = selected.length ? 'Что найти?' : example;
     clear.hidden = !text && !selected.length;
     status.textContent = catalogStatus(filterCatalog(entries, text, selected), selected.length > 0);
     layoutArticles?.();
@@ -102,6 +109,10 @@ export function mountCatalog(syncControlMarkers) {
     render();
   }
 
+  query.addEventListener('input', () => {
+    if (query.value) clear.hidden = false;
+    else apply();
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     apply();

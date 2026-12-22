@@ -36,6 +36,7 @@ function openFields(area, origin) {
   const open = findOpenPaper(bounds.width, bounds.height, obstacles);
   open.push(...findOpenPaper(bounds.height, bounds.width, obstacles.map(transpose)).map(transpose));
   return open.map(({ x1, y1, x2, y2 }) => ({
+    owner: area,
     x1: x1 + x, y1: y1 + y, x2: x2 + x, y2: y2 + y,
   }));
 }
@@ -46,10 +47,12 @@ function fieldsOnSheet(sheet, origin) {
   const margins = [];
   if (sheet.matches('.S_HomeQuick, .S_HomeAbout, .S_HomeEvening, .S_HomeMore, .S_HomeSignup, .editorial-story__body')) {
     // The full-width rail, carousel and picker own their entire rows.
-    const page = sheet.closest('main').getBoundingClientRect();
+    const main = sheet.closest('main');
+    const page = main.getBoundingClientRect();
+    const owner = sheet.matches('.W_PaperSurface') ? main : sheet;
     margins.push(
-      { x1: page.left - origin.left, x2: 0, y1: 0, y2: origin.height },
-      { x1: origin.width, x2: page.right - origin.left, y1: 0, y2: origin.height },
+      { owner, x1: page.left - origin.left, x2: 0, y1: 0, y2: origin.height },
+      { owner, x1: origin.width, x2: page.right - origin.left, y1: 0, y2: origin.height },
     );
   }
   return { fields, margins };
@@ -71,7 +74,12 @@ function scatter(sheet, drawings, seed) {
       drawing.removeAttribute('style');
       continue;
     }
-    const { x, y, size: width } = position;
+    // Ink travels with the surface it was drawn on, including after a filter or resize.
+    const { area: { owner }, size: width } = position;
+    const bounds = owner === sheet ? origin : owner.getBoundingClientRect();
+    const x = position.x + origin.left - bounds.left;
+    const y = position.y + origin.top - bounds.top;
+    if (drawing.parentElement !== owner) owner.append(drawing);
     // Keep the rotation inside the resting transform so page travel stays horizontal.
     drawing.style.cssText = `left:${x}px;top:${y}px;width:${width}px;transform:rotate(${angle}deg)`;
     placed.push(position);
@@ -96,7 +104,7 @@ export function mountDoodles() {
     const seed = Math.floor(Math.random() * 0x100000000);
     const layout = () => {
       // ResizeObserver can report cards while they are still sliding into the sheet.
-      if (sheet.querySelector('[data-page-piece]')) {
+      if (sheet.matches('[data-page-piece]') || sheet.querySelector('[data-page-piece]')) {
         document.addEventListener('page-transition-end', layout, { once: true });
         return;
       }

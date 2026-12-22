@@ -49,7 +49,8 @@ export function mountPaperClay(surface, motion) {
 function mountLayer(surface, kind, motion, afterLayout) {
   if (!surface || !protectedSelectors[kind]) return;
 
-  const protectedElements = [...surface.querySelectorAll(`${protectedSelectors[kind]}, .A_Doodle`)];
+  const protectedElements = [...surface.querySelectorAll(kind === 'review'
+    ? protectedSelectors[kind] : `${protectedSelectors[kind]}, .A_Doodle`)];
   if (kind === 'portrait') {
     const heading = surface.parentElement.querySelector('.review-heading');
     if (heading) protectedElements.push(heading);
@@ -71,7 +72,7 @@ function mountLayer(surface, kind, motion, afterLayout) {
     layer.remove();
     return;
   }
-  const routeBlockers = passers ? paperRouteBlockers(surface, { crossCards: true }) : [];
+  const routeBlockers = passers ? paperRouteBlockers(surface) : [];
   let marksBySlot = new Map();
   function loadMark(mark) {
     mark.src = sources[mark.dataset.clayArt];
@@ -109,9 +110,7 @@ function mountLayer(surface, kind, motion, afterLayout) {
       .map((element) => element.getBoundingClientRect())
       .filter((rect) => rect.width && rect.height)
       .map((rect) => paperRect(rect, bounds));
-    // On About, the text and illustration bounds already mark the safe gaps between sections.
-    const blockedRoutes = kind === 'about' ? obstacles
-      : measureRouteBlockers(routeBlockers, bounds, homeContent ? 3 : undefined);
+    const blockedRoutes = measureRouteBlockers(routeBlockers, bounds, homeContent ? 3 : undefined);
     if (kind === 'review') {
       const marks = [...surface.querySelectorAll('.paper-clay__mark')]
         .map((mark) => paperRect(mark.getBoundingClientRect(), bounds, 4));

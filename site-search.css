@@ -15,7 +15,7 @@
 .S_HeaderSearch[hidden],
 .S_HeaderSearch [hidden] { display: none; }
 
-.header-search-visually-hidden {
+.search-visually-hidden {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -42,22 +42,26 @@
 
 .O_HeaderSearchForm > * { grid-column: 3 / 11; }
 
-.M_HeaderSearchQuery {
+.M_SearchQuery {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: .75rem;
 }
-.M_HeaderSearchField { position: relative; display: grid; }
-.M_HeaderSearchField > .A_SearchInput:focus-visible { box-shadow: none; }
-.M_HeaderSearchField:has(.A_HeaderSearchClear:not([hidden])) > input { padding-inline-end: 3.125rem; }
-.M_HeaderSearchField > .A_HeaderSearchClear {
+.M_SearchField { position: relative; display: grid; }
+.M_SearchField > .A_SearchInput:focus-visible,
+.M_SearchField > .A_SearchClear:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.M_SearchField:has(.A_SearchClear:not([hidden])) > input { padding-inline-end: 3.125rem; }
+.M_SearchField > .A_SearchClear {
   position: absolute;
   inset: 2px 2px 2px auto;
   min-block-size: auto;
 }
 
 .C_HeaderSearchScopes,
-.C_HeaderSearchTags {
+.C_SearchTags {
   display: flex;
   flex-wrap: wrap;
   min-inline-size: 0;
@@ -67,20 +71,22 @@
 }
 
 .C_HeaderSearchScopes { margin-block-start: .25rem; }
-.C_HeaderSearchTags { margin-block-start: .75rem; }
-.C_HeaderSearchTagGroup { display: contents; }
+.O_HeaderSearchForm > .C_SearchTags { margin-block-start: .5rem; }
+.C_SearchTags > strong {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline-end: var(--control-padding);
+}
 
-[data-search-scope="friend"] [data-header-tag-scope="article"],
-[data-search-scope="article"] [data-header-tag-scope="friend"] { display: none; }
-
-.A_HeaderSearchOption {
+:is(.C_HeaderSearchScopes, .C_SearchTags) > .A_FilterOption {
   flex: 0 0 auto;
   max-inline-size: 100%;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
-.C_HeaderSearchScopes .A_HeaderSearchOption { text-transform: uppercase; }
+.C_HeaderSearchScopes .A_FilterOption { text-transform: uppercase; }
 
 .S_HeaderSearchResults {
   grid-row: 2;
@@ -97,7 +103,11 @@
   align-items: center;
   flex-wrap: wrap;
   gap: .5rem 1rem;
-  margin-block-end: 1rem;
+}
+.M_HeaderSearchFeedback:has(.A_HeaderSearchStatus:not(:empty)) { margin-block-end: 1rem; }
+
+@media (60rem <= width < 88rem) {
+  .O_HeaderSearchForm > * { grid-column: 2 / 12; }
 }
 
 @media (width < 60rem) {

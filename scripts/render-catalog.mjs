@@ -1,4 +1,4 @@
-import { articleSituations, cardTagGroups, friendTags, materials, tagLabels } from '../content/catalog.mjs';
+import { actionTags, actionsFor, cardTagGroups, companionTypes, friendTagKeys, materials, tagLabels } from '../content/catalog.mjs';
 import { conversationStories } from '../content/conversation-stories.mjs';
 import { selectHomeEdition } from '../home-edition.js';
 import { coverSizes } from './cover-sizes.mjs';
@@ -102,33 +102,47 @@ function card(material, { search = false, sample = false, picker = false } = {})
         </li>`;
 }
 
-function searchTags(options, header = false) {
-  const classes = header ? 'A_FilterOption A_HeaderSearchOption' : 'A_FilterOption';
-  return options.map(([value, label]) => `<label class="${classes}" data-marker-selection><input type="checkbox" name="tag" value="${value}"><span data-marker-title>${escapeHtml(label)}</span></label>`).join('\n            ');
-}
+const searchSheet = ' W_PaperSurface W_PaperSurface--card';
 
-function group(legend, options) {
-  return `<fieldset class="catalog-form__group">
-          <legend>${legend}</legend>
-          <div class="catalog-form__options">
-            ${searchTags(options)}
+function searchQuery({ header = false, label, placeholder }) {
+  const prefix = header ? 'header-search' : 'catalog';
+  return `<div class="M_SearchQuery${header ? '' : searchSheet}">
+          <label class="search-visually-hidden" for="${prefix}-query">${label}</label>
+          <div class="M_SearchField">
+            <input class="A_SearchInput" id="${prefix}-query" type="search" name="q" maxlength="160" placeholder="${placeholder}" aria-controls="${prefix}-results">
+            <button type="button" class="A_SearchClear" data-${prefix}-clear aria-label="Очистить" hidden>
+              <svg data-marker-title aria-hidden="true" width="18" height="18" viewBox="0 0 18 18">
+                <path d="M3 3L15 15M15 3L3 15" stroke="currentColor" stroke-width="2.25"/>
+              </svg>
+            </button>
           </div>
-        </fieldset>`;
+          ${header
+            ? '<button type="button" class="A_TextButton text-button" data-header-search-close>Закрыть</button>'
+            : '<button type="submit" class="A_TextButton text-button">Найти</button>'}
+        </div>`;
 }
 
-function searchForm({ search, articles, filters }) {
-  return `<form class="W_PaperSurface W_PaperSurface--card catalog-form" role="search" aria-label="${search ? 'По всему медиа' : 'В этом разделе'}" data-catalog-form hidden>
-        <div class="catalog-form__query">
-          <label for="catalog-query">${search ? 'Что найти' : 'Поиск в разделе'}</label>
-          <input class="A_SearchInput" id="catalog-query" type="search" name="q" maxlength="160" placeholder="${articles ? 'Например, разговор' : 'Например, туча'}" aria-controls="catalog-results">
-          <button type="submit" class="A_TextButton text-button">Найти</button>
-        </div>
-        ${filters}
-        ${!search ? '<p class="catalog-form__hint">При выборе нескольких тегов материал должен подходить под каждый.</p>' : ''}
-        <div class="catalog-form__feedback">
-          <p role="status" data-catalog-status></p>
-          <button type="button" class="A_TextButton text-button" data-catalog-clear hidden>Очистить</button>
-        </div>
+function searchGroup(key, title, options, header = false) {
+  const id = `${header ? 'header-search' : 'catalog'}-${key}`;
+  const companionScope = header && key === 'types' ? ' data-companion-types hidden' : '';
+  const tags = options.map(([value, label]) => {
+    const articleOnly = header && !friendTagKeys.has(value);
+    return `<label class="A_FilterOption" data-marker-selection${articleOnly ? ' data-article-only' : ''}><input type="checkbox" name="tag" value="${value}"><span data-marker-title>${escapeHtml(label)}</span></label>`;
+  });
+  return `<div class="C_SearchTags${header ? '' : searchSheet}" role="group" aria-labelledby="${id}"${companionScope}>
+          <strong id="${id}">${title}</strong>
+          ${tags.join('\n          ')}
+        </div>`;
+}
+
+function searchForm({ search, articles, items }) {
+  const label = search ? 'Что найти' : 'Поиск в разделе';
+  const placeholder = articles ? 'Например, разговор' : 'Например, туча';
+  return `<form class="catalog-form" role="search" aria-label="${search ? 'По всему медиа' : 'В этом разделе'}" data-catalog-form hidden>
+        ${searchQuery({ label, placeholder })}
+        ${searchGroup('actions', 'Хочется…', actionsFor(items))}
+        ${articles ? '' : searchGroup('types', 'Кто рядом', companionTypes)}
+        <p role="status" data-catalog-status></p>
       </form>`;
 }
 
@@ -157,9 +171,6 @@ function catalog(page) {
   const items = search
     ? searchMaterials()
     : materials.filter(({ kind }) => (kind === 'article') === articles);
-  const filters = search || articles
-    ? group('Ситуация', articleSituations)
-    : group('Кто рядом', friendTags.slice(0, 2)) + group('Что можно сделать', friendTags.slice(2));
   const title = search ? 'Поиск по «Влипли»' : articles ? 'Статьи' : 'Подборки друзей';
   const intro = search ? 'Ищи по заголовкам, анонсам и тегам.' : articles
     ? 'Что сказать, как встретиться и какие занятия можно предложить друг другу.'
@@ -170,13 +181,13 @@ function catalog(page) {
         <p class="body-large">${intro}</p>
         <!-- pick-entry -->
       </header>
-      ${searchForm({ search, articles, filters })}
+      ${searchForm({ search, articles, items })}
       ${renderMaterialCards(items, { search })}`;
 }
 
 function searchKit() {
   const items = ['frog-question', 'new-company', 'keep-in-touch', 'seashell'].map((slug) => bySlug.get(slug));
-  return `${searchForm({ articles: true, filters: group('Ситуация', articleSituations) })}
+  return `${searchForm({ articles: true, items })}
         ${renderMaterialCards(items, { search: true, sample: true })}`;
 }
 
@@ -288,7 +299,7 @@ function homeFriendRail() {
 }
 
 function headerSearchScopes() {
-  return [['all', 'Всё'], ['article', 'Статьи'], ['friend', 'Друзья']].map(([value, label]) => `<label class="A_FilterOption A_HeaderSearchOption" data-marker-selection>
+  return [['all', 'Всё'], ['article', 'Статьи'], ['friend', 'Друзья']].map(([value, label]) => `<label class="A_FilterOption" data-marker-selection>
             <input type="radio" name="scope" value="${value}"${value === 'all' ? ' checked' : ''}>
             <span data-marker-title>${escapeHtml(label)}</span>
           </label>`).join('\n          ');
@@ -298,31 +309,13 @@ function headerSearch(prefix) {
   return `<template id="header-search-template">
     <div class="S_HeaderSearch" id="header-search" hidden>
       <form class="O_HeaderSearchForm W_PaperSurface" role="search" aria-label="Поиск по «Влипли»" action="${prefix}search.html" method="get">
-        <div class="M_HeaderSearchQuery">
-          <label class="header-search-visually-hidden" for="header-search-query">Искать по «Влипли»</label>
-          <div class="M_HeaderSearchField">
-            <input class="A_SearchInput" id="header-search-query" type="search" name="q" maxlength="160" placeholder="Например, разговор" aria-controls="header-search-results">
-            <button type="button" class="A_HeaderSearchClear" data-header-search-clear aria-label="Очистить" hidden>
-              <svg data-marker-title aria-hidden="true" width="18" height="18" viewBox="0 0 18 18">
-                <path d="M3 3L15 15M15 3L3 15" stroke="currentColor" stroke-width="2.25"/>
-              </svg>
-            </button>
-          </div>
-          <button type="button" class="A_TextButton text-button" data-header-search-close>Закрыть</button>
-        </div>
+        ${searchQuery({ header: true, label: 'Искать по «Влипли»', placeholder: 'Например, разговор' })}
         <fieldset class="C_HeaderSearchScopes">
-          <legend class="header-search-visually-hidden">Что искать</legend>
+          <legend class="search-visually-hidden">Что искать</legend>
           ${headerSearchScopes()}
         </fieldset>
-        <fieldset class="C_HeaderSearchTags">
-          <legend class="header-search-visually-hidden">Теги</legend>
-          <div class="C_HeaderSearchTagGroup" data-header-tag-scope="article">
-            ${searchTags(articleSituations, true)}
-          </div>
-          <div class="C_HeaderSearchTagGroup" data-header-tag-scope="friend">
-            ${searchTags(friendTags, true)}
-          </div>
-        </fieldset>
+        ${searchGroup('actions', 'Хочется…', actionTags, true)}
+        ${searchGroup('types', 'Кто рядом', companionTypes, true)}
       </form>
       <section id="header-search-results" class="S_HeaderSearchResults" aria-label="Результаты поиска">
         <div class="M_HeaderSearchFeedback">

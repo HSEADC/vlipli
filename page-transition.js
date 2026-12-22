@@ -62,6 +62,7 @@ function measurePieces(phase) {
   if (stage) {
     collect(document.querySelector('.review-heading'), 'up');
     collect(document.querySelector('.review-sheet'), 'right');
+    collect(main.querySelector(':scope > .paper-clay:has(.paper-passer-lane)'), 'right');
     collect(stage, 'down', (rect, style) => {
       const right = style.position === 'sticky' ? rect.right : width;
       stage.style.setProperty('--page-portrait-paper', `0 ${rect.right - right}px 0 ${rect.left}px`);
@@ -69,11 +70,16 @@ function measurePieces(phase) {
     });
   } else if (home) {
     for (const card of main.querySelectorAll('.W_FeatureTrack > .O_FeatureBanner')) collect(card, 'right');
-    for (const section of main.querySelectorAll('.C_FeatureControls, :scope > section:not(.S_Featured), :scope > .paper-clay')) {
-      collect(section, 'down');
+    const pieces = '.C_FeatureControls, :scope > section:not(.S_Featured), :scope > .paper-clay, :scope > [data-doodle-loose]';
+    for (const section of main.querySelectorAll(pieces)) {
+      // Transforming a whole section would flatten its cards and heading into one layer.
+      if (section.querySelector(':scope > :is(.C_HomeMaterials, .W_MaterialRailTrack)')) {
+        for (const part of section.children) collect(part, 'down');
+      } else collect(section, 'down');
     }
   } else if (lists) {
-    for (const section of main.querySelectorAll(':scope > :not(.C_MaterialCards, [hidden])')) {
+    const pieces = ':scope > :not(.C_MaterialCards, .passer-layer, [hidden]), .passer-layer > :is(.passer, .passer__message:not([hidden]))';
+    for (const section of main.querySelectorAll(pieces)) {
       collect(section, section.hasAttribute('data-doodle-loose') ? 'right' : 'down');
     }
     for (const card of main.querySelectorAll('.C_MaterialCards > .O_MaterialCard:not([hidden])')) collect(card, 'right');

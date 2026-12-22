@@ -19,13 +19,14 @@
 }
 
 .review-heading {
+  --review-edge: calc(var(--grid-column) / 4);
   position: sticky;
   top: var(--review-masthead-height);
   grid-column: 6 / -1;
   grid-row: 1;
   display: grid;
   grid-template-columns: subgrid;
-  align-items: start;
+  align-items: center;
   min-height: var(--review-title-height);
   padding-block: 1.5rem;
   z-index: 3;
@@ -35,18 +36,16 @@
 .review-heading::before {
   content: "";
   position: absolute;
-  inset: 0 calc(-1 * var(--page-gutter-end)) 0 calc(var(--grid-column) / 4);
+  inset: 0 calc(-1 * var(--page-gutter-end)) 0 var(--review-edge);
   z-index: -1;
   background: var(--paper);
   box-shadow: var(--paper-shadow-card);
 }
 
-.review-back {
-  grid-column: 1;
-  align-self: center;
-  justify-self: end;
-  margin-inline-end: clamp(0rem, 1.51vw, 1.8125rem);
-}
+.review-back { grid-column: 1; place-self: center; }
+
+/* Include the part of the title sheet outside the grid in the arrow's space. */
+.review-heading .review-back { margin-inline-start: var(--review-edge); }
 
 .review-heading hgroup {
   grid-column: 2 / 6;
@@ -56,6 +55,7 @@
 .review-next {
   grid-column: 6 / -1;
   justify-self: end;
+  align-self: start;
 }
 
 .review-stage {
@@ -91,7 +91,6 @@
 
 .review-sheet {
   position: relative;
-  isolation: isolate;
   grid-column: 7 / -1;
   grid-row: 2;
   display: grid;
@@ -220,18 +219,23 @@
   row-gap: clamp(1.5rem, 2.75vw, 2.5rem);
 }
 
-.editorial-story__heading { position: relative; }
-
-.editorial-story .review-back {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: calc(100% + 1rem);
-  margin: 0;
+.editorial-story__heading {
+  /* Use the left margin first. On narrow screens only the title moves in. */
+  --back-column: clamp(4rem, var(--grid-column) * .75, 7.5rem);
+  --back-overhang: clamp(var(--page-gutter-start), (100vw - var(--editorial-measure)) / 2, var(--back-column));
+  display: grid;
+  grid-template-columns: var(--back-column) minmax(0, 1fr);
+  margin-inline-start: calc(-1 * var(--back-overhang));
+  align-items: center;
 }
 
 .editorial-story__heading .review-caption { margin-block-start: .5rem; }
 .editorial-story__heading h1 { text-wrap: balance; }
-.editorial-story__lead { margin-block-start: .875rem; }
+.editorial-story__lead {
+  grid-column: 1 / -1;
+  margin-inline-start: var(--back-overhang);
+  margin-block-start: .875rem;
+}
 .editorial-story__cover { inline-size: min(100%, 25rem); justify-self: center; }
 .editorial-story__cover img:first-child { display: block; inline-size: 100%; block-size: auto; }
 .editorial-story__body {
@@ -276,6 +280,7 @@
 
 .friend-card {
   display: block;
+  background: var(--paper);
   height: 100%;
   padding-block-end: .5rem;
   text-decoration: none;
@@ -297,19 +302,18 @@
   }
 
   .review-heading {
+    --review-edge: calc(-1 * var(--page-gutter-start));
     position: relative;
     top: auto;
     grid-column: 1 / -1;
     grid-row: 1;
     min-height: 0;
-    align-items: center;
     padding-block: 1rem;
   }
 
-  .review-heading::before { inset-inline-start: calc(-1 * var(--page-gutter-start)); }
-  .review-back { grid-column: 1 / 2; justify-self: start; margin-inline-start: -.5rem; margin-inline-end: 0; }
   .review-heading hgroup { grid-column: 2 / 9; }
-  .review-next { grid-column: 9 / -1; }
+  .review-next { grid-column: 9 / -1; align-self: center; }
+  .editorial-story__heading { --back-column: calc(var(--page-gutter-start) + var(--grid-column)); }
 
   .review-stage {
     position: relative;
@@ -346,11 +350,11 @@
   }
   .review-marker { position: static; }
   .review-friends { grid-column: 2 / -1; margin-block-start: 0; }
-  .editorial-story .review-back { position: static; margin-inline-start: -.5rem; margin-block-end: .25rem; }
 }
 
 @media (width < 34rem) {
-  .review-back { grid-column: 1 / 3; }
+  .editorial-story__heading { --back-column: calc(var(--page-gutter-start) + 2 * var(--grid-column)); }
+  .review-heading .review-back { grid-column: 1 / 3; }
   .review-heading hgroup { grid-column: 3 / -1; padding-inline-end: 0; }
   .review-next { display: none; }
   .review-facts img { width: 2.25rem; }

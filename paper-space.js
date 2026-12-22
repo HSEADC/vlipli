@@ -1,22 +1,15 @@
+export const passerCards = '.W_PaperSurface, .friends-strip > li';
+
 const routeBlockers = [
-  '.S_Featured', '.S_MaterialRail', '.catalog-form', '.O_MaterialCard', '.O_PickerEntry', '.friends-strip > li',
-  '.W_HomeLayout .M_SectionHeading', '.review-marker', '.stage',
-  'img', 'svg', 'video', 'canvas', 'iframe',
+  '.O_PickerEntry', '.review-marker', '.stage',
+  'img:not(.A_Doodle)', 'svg:not(.card-marker)', 'video', 'canvas', 'iframe',
   'a', 'button', 'summary', 'input', 'select', 'textarea', 'label',
 ].join(', ');
 
-export const passerCards = '.O_FeatureBanner, .O_MaterialRailCard, .O_MaterialCard';
-
-export function paperRouteBlockers(surface, { crossCards = false } = {}) {
-  const selectors = crossCards
-    ? `${routeBlockers}, .S_HomeSignup`
-    : routeBlockers;
-  return [...surface.querySelectorAll(selectors)].filter((element) => {
-    if (element.closest('.paper-clay, .passer-layer')) return false;
-    if (!crossCards) return true;
-    // Cards, their full-size links and covers are one surface. Measure the carousel controls separately.
-    return !element.matches('.S_MaterialRail, .M_SectionHeading') && !element.closest(`.S_Featured, ${passerCards}`);
-  });
+export function paperRouteBlockers(surface) {
+  // Cards and their controls are measured separately. Ink never blocks a crossing.
+  return [...surface.querySelectorAll(routeBlockers)].filter((element) =>
+    !element.closest(`.paper-clay, .passer-layer, .S_Featured, ${passerCards}`));
 }
 
 export function paperRect(rect, { left, top }, inline = 0, block = inline) {
@@ -94,16 +87,17 @@ export function choosePosition(open, { from, to, size: originalSize, minSize, ra
     // Fit the rotated silhouette and its clearance inside the open field.
     const horizontal = size * (cosine + ratio * sine) / 2 + clearance;
     const vertical = size * (sine + ratio * cosine) / 2 + clearance;
-    const pockets = open.map(({ x1, x2, y1, y2 }) => ({
-      left: x1 + horizontal,
-      right: x2 - horizontal,
-      top: Math.max(from, y1 + vertical),
-      bottom: Math.min(to, y2 - vertical),
+    const pockets = open.map((area) => ({
+      area,
+      left: area.x1 + horizontal,
+      right: area.x2 - horizontal,
+      top: Math.max(from, area.y1 + vertical),
+      bottom: Math.min(to, area.y2 - vertical),
     })).filter(({ left, right, top, bottom }) => left < right && top < bottom);
     if (!pockets.length) continue;
 
     for (let attempt = 0; attempt < 6; attempt++) {
-      const { left, right, top, bottom } = pockets[Math.floor(random() * pockets.length)];
+      const { area, left, right, top, bottom } = pockets[Math.floor(random() * pockets.length)];
       const x = left + random() * (right - left);
       const y = top + random() * (bottom - top);
       const tooClose = placed.some((mark) => {
@@ -111,7 +105,7 @@ export function choosePosition(open, { from, to, size: originalSize, minSize, ra
         const dy = Math.abs(y - mark.y);
         return Math.hypot(dx, dy) < spacing || (dx < horizontal + mark.horizontal && dy < vertical + mark.vertical);
       });
-      if (!tooClose) return { x, y, size, horizontal, vertical };
+      if (!tooClose) return { area, x, y, size, horizontal, vertical };
     }
   }
 
@@ -161,7 +155,7 @@ function openIntervals(intervals, clearFrom, end) {
   return gaps;
 }
 
-export function paperCrossings({ width, height }, obstacles, text, { wanted, minimum, random, from = 0, to = height }) {
+export function paperCrossings({ width, height }, obstacles, text, { wanted, minimum, random, cards = [], from = 0, to = height }) {
   const gaps = openRows(width, obstacles, Math.max(0, from), Math.min(height, to));
 
   const crossings = new Map();
@@ -182,11 +176,17 @@ export function paperCrossings({ width, height }, obstacles, text, { wanted, min
       const y = line
         ? Math.round(Math.max(top, Math.min(top + gap - laneHeight, (line.y1 + line.y2 - laneHeight) / 2)))
         : top + Math.floor((gap - laneHeight) * random());
+      // The stone can travel behind a card but must stop completely in the open.
+      const covered = cards.filter((r) => r.y1 < y + laneHeight && r.y2 > y).map((r) => [r.x1, r.x2]);
+      const stops = openIntervals(covered, 0, width).filter(([left, right]) => right - left >= size);
+      if (!stops.length) continue;
+      const [left, right] = stops[Math.floor(random() * stops.length)];
+      const stop = left + (right - left - size) * (.36 + random() * .28);
       const slot = Math.floor((y + laneHeight / 2) / 240);
       const score = size * (.75 + random() / 2) + (line ? wanted : 0);
       if ((crossings.get(slot)?.score ?? 0) >= score) continue;
       crossings.set(slot, { score, lane: {
-        x1: 0, x2: width, y1: y, y2: y + laneHeight, size, rise, swayRoom, crossesText: Boolean(line),
+        x1: 0, x2: width, y1: y, y2: y + laneHeight, size, stop, rise, swayRoom, crossesText: Boolean(line),
       } });
     }
   }
@@ -251,12 +251,15 @@ export function passerLanes({ width, height }, obstacles, {
   cards = [], controls = [], from = 0, to = height, angled = false, random = Math.random,
 } = {}) {
   const lanes = { caterpillar: [], moth: [], ground: [] };
-  const giant = Math.round(Math.min(width * .82, Math.max(400, Math.min(640, width * .38))));
+  const giant = Math.round(1.1 * Math.min(width * .82, Math.max(400, Math.min(640, width * .38))));
   const regular = Math.round(Math.min(170, Math.max(108, width * .13)));
   const minimum = width < 600 ? 32 : 44;
   const topEdge = Math.max(0, from);
   const bottomEdge = Math.min(height, to);
   const rows = openRows(width, obstacles, topEdge, bottomEdge);
+  // A wide patch beside a card (e.g. the catalog introduction) is also a way through.
+  const besideCards = findOpenPaper(width, height, cards).filter(({ x1, x2 }) =>
+    x2 - x1 >= width * .3 && x2 - x1 < width);
 
   function add(kind, top, bottom, size, travel, center) {
     const body = kind === 'caterpillar' ? size / 2 : size;
@@ -276,6 +279,13 @@ export function passerLanes({ width, height }, obstacles, {
       add('caterpillar', first, last, giant, Math.min(width * .16, 170));
       const size = Math.min(regular, last - first - 4);
       if (size >= 84) add('moth', first, last, size, Math.min(width * .42, 320));
+    }
+
+    for (const { y1, y2 } of besideCards) {
+      const first = Math.max(y1, top);
+      const last = Math.min(y2, bottom);
+      const size = Math.floor(Math.min(regular, last - first - 4));
+      if (size >= minimum) add('ground', first, last, size, 110);
     }
 
     for (const [first, last] of openRows(width, cards, top, bottom)) {

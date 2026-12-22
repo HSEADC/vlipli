@@ -168,7 +168,6 @@
 
 .S_HomeAbout {
   position: relative;
-  z-index: 2;
   grid-column: 1 / -1;
   scroll-margin-block-start: calc(var(--site-masthead-size, var(--site-header-height)) + .75rem);
   box-shadow: var(--paper-shadow-banner);
@@ -220,7 +219,6 @@
 
 .S_HomeSignup {
   position: relative;
-  z-index: 2;
   display: grid;
   grid-column: 1 / -1;
   align-items: start;
@@ -282,7 +280,6 @@
 
 .O_MaterialCard__link {
   position: relative;
-  z-index: 2;
   min-inline-size: 0;
   display: grid;
   align-content: start;

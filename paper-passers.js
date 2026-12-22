@@ -29,7 +29,7 @@ export function pressPose(elapsed) {
   return null;
 }
 
-function play(actor, sprites, character, lane, direction, { inView, onFinish, canStep, covered }) {
+function play(actor, sprites, character, lane, direction, { inView, onFinish, canStep }) {
   let elapsed = 0;
   let pressed = null;
   let hovered = false;
@@ -107,8 +107,14 @@ function play(actor, sprites, character, lane, direction, { inView, onFinish, ca
       const onRoute = position >= 0 && position + actorWidth <= length;
       // Only the planned route has been checked for controls.
       if (slant) actor.style.pointerEvents = onRoute ? '' : 'none';
-      const visible = onRoute && !covered?.(x, y);
-      const tabIndex = visible ? 0 : -1;
+      // Cards can slide, scroll or be filtered after the route was planned.
+      // Only offer keyboard focus where a click would reach the actor.
+      let tabIndex = -1;
+      if (onRoute) {
+        const box = actor.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        if (actor.contains(hit)) tabIndex = 0;
+      }
       if (actor.tabIndex !== tabIndex) actor.tabIndex = tabIndex;
     }
 
@@ -231,7 +237,9 @@ export function makePaperPassers(layer, motion) {
     // Measure the actual cards and carousel positions just before each crossing.
     const cards = [...paper.querySelectorAll(passerCards)].map((card) => card.getBoundingClientRect())
       .filter((rect) => rect.width && rect.height).map((rect) => paperRect(rect, bounds));
-    const controls = measureRouteBlockers(paper.querySelectorAll('.O_FeatureBanner__label, .C_FeatureControls button'), bounds, 3);
+    const controls = measureRouteBlockers(paper.querySelectorAll(
+      '.O_FeatureBanner__label, .C_FeatureControls button, .O_ProjectBanner .text-button, .catalog-form, .S_HomeSignup'
+    ), bounds, 3);
     const angled = !review && (preview ? ['top', 'bottom'].includes(previewSide) : Math.random() < .45);
     const lanes = passerLanes(bounds, blockers, {
       cards, controls, angled,
@@ -255,7 +263,7 @@ export function makePaperPassers(layer, motion) {
       const distance = ({ y1, y2 }) => Math.abs((y1 + y2) / 2 - middle);
       lane = paths.reduce((best, path) => distance(path) < distance(best) ? path : best);
     }
-    return { name, lane, cards };
+    return { name, lane };
   }
 
   async function start() {
@@ -263,7 +271,7 @@ export function makePaperPassers(layer, motion) {
     if (live || loading || done || !canStart()) return;
     const choice = choosePasser();
     if (!choice) return;
-    const { name, lane, cards } = choice;
+    const { name, lane } = choice;
     const source = sprites.get(name === 'boat-group' ? 'boat' : name);
     if (!source) return;
     // Template elements belong to an inert document. Adopt the image before decoding it.
@@ -328,8 +336,6 @@ export function makePaperPassers(layer, motion) {
         schedule();
       },
       canStep: review ? canStep : undefined,
-      covered: character.path ? undefined : (x, y) => cards.some((card) =>
-        card.x1 < x && x < card.x2 && card.y1 < live.top + y && live.top + y < card.y2),
     });
     remaining = remaining.filter((entry) => entry !== name);
     last = name;

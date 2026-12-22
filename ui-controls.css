@@ -5,7 +5,7 @@
   --button-shadow: 0 2px 4px rgb(0 0 0 / 15%);
 }
 
-:is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_HeaderSearchClear) {
+:is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear) {
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -98,7 +98,7 @@
 
 .C_TextActions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 
-:is(.A_IconButton, .A_ArrowButton, .A_HeaderSearchClear) {
+:is(.A_IconButton, .A_ArrowButton, .A_SearchClear) {
   min-inline-size: 2.75rem;
   min-block-size: 2.75rem;
   padding: 0;
@@ -106,7 +106,7 @@
 }
 
 .A_ArrowButton,
-.A_HeaderSearchClear {
+.A_SearchClear {
   appearance: none;
   background: none;
   color: var(--ink);
@@ -117,7 +117,7 @@
 .A_IconButton img { filter: brightness(0) invert(1); }
 
 @media (hover: hover) {
-  :where(:root:not([data-card-markers])) :is(.A_IconButton, .A_ArrowButton, .A_HeaderSearchClear):where(:hover:not(:disabled)) {
+  :where(:root:not([data-card-markers])) :is(.A_IconButton, .A_ArrowButton, .A_SearchClear):where(:hover:not(:disabled)) {
     outline: 2px solid #d84b3f;
     outline-offset: 3px;
   }
@@ -132,7 +132,7 @@
   box-shadow: none;
 }
 
-:is(.A_TextButton, .text-button, .A_IconButton, .A_HeaderSearchClear):disabled {
+:is(.A_TextButton, .text-button, .A_IconButton, .A_SearchClear):disabled {
   color: var(--ink-muted);
   cursor: default;
 }
@@ -192,7 +192,7 @@ a:focus-visible > .text-button {
 
   :is(a[href], button):focus-visible:not(:where(
     [data-card-markers] [data-card-marker], [data-card-markers] [data-card-marker-link],
-    .A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_HeaderSearchClear
+    .A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear
   )) {
     background-color: var(--keyboard-control-fill, rgb(var(--ink-rgb) / 10%));
   }
@@ -201,12 +201,12 @@ a:focus-visible > .text-button {
 }
 
 @media (forced-colors: active) {
-  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_HeaderSearchClear) {
+  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear) {
     outline: 1px solid currentColor;
     outline-offset: -1px;
   }
 
-  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_HeaderSearchClear):focus-visible,
+  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear):focus-visible,
   a:focus-visible > .text-button {
     outline: 2px solid Highlight;
     outline-offset: 2px;
@@ -223,7 +223,7 @@ a:focus-visible > .text-button {
 }
 
 @media (forced-colors: active) and (hover: hover) {
-  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_HeaderSearchClear):hover:not(:disabled) {
+  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear):hover:not(:disabled) {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }

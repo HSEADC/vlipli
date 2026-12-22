@@ -5,7 +5,6 @@
 .passer-layer {
   --passer-rest: 5.5s;
   position: absolute;
-  z-index: 3;
   inset: 0 auto 0 var(--passer-layer-left);
   inline-size: var(--passer-width);
   overflow: clip;
@@ -38,13 +37,8 @@
 }
 
 .passer:not(:is([data-art-ready], [data-art-error])) { visibility: hidden; }
-.passer [hidden] { display: none; }
-.passer :is(button, a) { scroll-margin-block: 8rem 1rem; }
-
-.passer__body {
-  position: relative;
-  block-size: 100%;
-}
+.passer-layer [hidden] { display: none; }
+.passer-layer :is(button, a) { scroll-margin-block: 8rem 1rem; }
 
 .passer__trigger {
   display: grid;
@@ -78,7 +72,6 @@
 
 .passer__message {
   position: absolute;
-  inset: calc(100% + .25rem) auto auto var(--passer-message-offset, 0px);
   inline-size: min(20rem, calc(100vw - 24px));
   padding: .75rem 3.125rem .375rem .875rem;
   border: 1px solid currentColor;
@@ -89,17 +82,13 @@
   pointer-events: auto;
 }
 
-.passer__message[data-side="above"] {
-  inset-block: auto calc(100% + .25rem);
-}
-
 .passer__message p { margin: 0; }
 
 .passer__message a {
   margin-block-start: .5rem;
 }
 
-.passer__close {
+.passer__message .passer__close {
   position: absolute;
   inset: .25rem .25rem auto auto;
 }

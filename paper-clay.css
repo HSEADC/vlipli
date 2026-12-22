@@ -3,26 +3,25 @@
   isolation: isolate;
 }
 
-.paper-clay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: clip;
-  pointer-events: none;
-}
+/* Text and ink stay at the paper's default level. Raise individual cards
+   so their gaps expose the visitors, including to pointer events. */
+.paper-clay,
+.passer { z-index: 1; }
 
-/* Cards cover the scraps and small passers. The two large visitors cross above. */
-[data-paper-clay] :where(.S_Featured, .W_MaterialRailTrack, .story-card, .friends-gallery__link, .friend-card) {
-  position: relative;
+[data-paper-clay] :where(.W_PaperSurface, .friends-strip > li, .C_FeatureControls button),
+[data-page-piece]:where(.C_HomeMaterials, .W_MaterialRailTrack, .C_FeatureControls) {
   z-index: 2;
 }
 
-.paper-clay--foreground { z-index: 3; }
+/* Speech and the sticky review title sit above cards. Only the moth and caterpillar cross both. */
+.passer__message { z-index: 3; }
+.paper-clay--foreground { z-index: 4; }
 
-/* Leave the exposed strip between cards interactive, including the space between arrows. */
-[data-paper-clay]:has(> .paper-clay:not(.paper-clay--foreground) > .paper-passer-lane) {
-  & :where(.S_Featured, .C_MaterialCards) { pointer-events: none; }
-  & :where(.W_FeatureTrack, .C_FeatureControls button, .O_MaterialCard) { pointer-events: auto; }
+.paper-clay {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
 }
 
 [data-paper-clay] > .paper-clay {

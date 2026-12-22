@@ -8,7 +8,7 @@ const selectedHeaderControlSelector = `${headerControlSelector}:is([aria-current
 const selectionSelector = '[data-marker-selection]';
 const selectedChoiceSelector = `${selectionSelector}:is([aria-current="location"], :has(> input:checked))`;
 const controlSelector = `${selectionSelector}, ${headerControlSelector}`;
-const buttonSelector = ':is(.A_IconButton, .A_ArrowButton, .A_HeaderSearchClear)';
+const buttonSelector = ':is(.A_IconButton, .A_ArrowButton, .A_SearchClear)';
 const cardSelector = `[data-card-marker], ${controlSelector}, ${buttonSelector}`;
 const selectedMarkerSelector = `${selectedHeaderControlSelector}, ${selectedChoiceSelector}, [data-marker-static]`;
 const outlineSelector = `${selectedHeaderControlSelector}, ${selectedChoiceSelector}, ${buttonSelector}`;

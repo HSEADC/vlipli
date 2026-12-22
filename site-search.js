@@ -1,5 +1,5 @@
 import './site-search.css';
-import { catalogStatus, filterCatalog, indexCatalog } from './catalog.js';
+import { catalogStatus, filterCatalog, indexCatalog, searchTagKey } from './catalog.js';
 import { bindWords } from './typography.js';
 
 const stateKey = 'headerSearch';
@@ -57,8 +57,11 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
 
   const form = panel.querySelector('form');
   const query = form.elements.q;
+  const example = query.placeholder;
   const scope = form.elements.scope;
   const tags = [...form.querySelectorAll('[name="tag"]')];
+  const companionTypes = form.querySelector('[data-companion-types]');
+  const articleOnly = form.querySelectorAll('[data-article-only]');
   const controls = [...toggles, ...form.querySelectorAll('[data-marker-selection]')];
   const results = panel.querySelector('#header-search-results');
   const status = results.querySelector('[role="status"]');
@@ -81,6 +84,15 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
       throw error;
     });
     return listPromise;
+  }
+
+  function syncScope() {
+    const friends = scope.value === 'friend';
+    companionTypes.hidden = !friends;
+    for (const option of articleOnly) option.hidden = friends;
+    for (const tag of tags) {
+      if (tag.closest('[hidden]')) tag.checked = false;
+    }
   }
 
   function formState() {
@@ -110,7 +122,7 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
     const state = formState();
     const text = state.q.trim();
     const filtered = state.tags.length > 0 || state.scope !== 'all';
-    form.dataset.searchScope = state.scope;
+    query.placeholder = filtered ? 'Что найти?' : example;
     clear.hidden = !text && !filtered;
     fallback.hidden = true;
     resetTags.hidden = true;
@@ -150,6 +162,7 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
     }
     panel.inert = false;
     panel.dataset.open = '';
+    syncScope();
     for (const toggle of toggles) toggle.setAttribute('aria-expanded', 'true');
     if (focusInput) query.focus({ preventScroll: true });
     updateResults(restoreLink);
@@ -198,15 +211,12 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
   });
   query.addEventListener('compositionend', apply);
   form.addEventListener('change', (event) => {
-    if (event.target.name === 'scope' && scope.value !== 'all') {
-      for (const tag of tags) {
-        if (tag.closest('[data-header-tag-scope]').dataset.headerTagScope !== scope.value) tag.checked = false;
-      }
-    }
+    if (event.target.name === 'scope') syncScope();
     if (event.target !== query) apply();
   });
   clear.addEventListener('click', () => {
     form.reset();
+    syncScope();
     query.focus({ preventScroll: true });
     apply();
   });
@@ -260,7 +270,8 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
   if (saved?.open) {
     query.value = saved.q;
     scope.value = saved.scope;
-    for (const tag of tags) tag.checked = saved.tags.includes(tag.value);
+    const active = saved.tags.map(searchTagKey);
+    for (const tag of tags) tag.checked = active.includes(tag.value);
     openSearch(false, saved.result);
   }
 }
