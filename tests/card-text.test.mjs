@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderCatalog, renderMaterialCards, renderMaterialRail } from '../scripts/render-catalog.mjs';
-import { materials } from '../content/catalog.mjs';
+import { materials } from '../src/javascripts/data/catalog.mjs';
 
 const item = materials.find(({ kind, cover }) => kind === 'article' && cover);
 

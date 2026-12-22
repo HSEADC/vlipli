@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+
+body, h1, h2, p, figure, ul { margin: 0; }
+
+body { min-width: 20rem; overflow-x: clip; }
+
+img, a:has(img) { -webkit-user-drag: none; }
+
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+a { color: inherit; text-underline-offset: .1em; }
+
+button { font: inherit; }
+
+button, a { touch-action: manipulation; }

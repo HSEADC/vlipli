@@ -1,6 +1,6 @@
-import { actionTags, actionsFor, cardTagGroups, companionTypes, friendTagKeys, materials, tagLabels } from '../content/catalog.mjs';
-import { conversationStories } from '../content/conversation-stories.mjs';
-import { selectHomeEdition } from '../home-edition.js';
+import { actionTags, actionsFor, cardTagGroups, companionTypes, friendTagKeys, materials, tagLabels } from '../src/javascripts/data/catalog.mjs';
+import { conversationStories } from '../src/javascripts/data/conversation-stories.mjs';
+import { selectHomeEdition } from '../src/javascripts/components/home-edition.js';
 import { coverSizes } from './cover-sizes.mjs';
 import profiles from './cover-profiles.json' with { type: 'json' };
 
@@ -41,7 +41,7 @@ export function escapeHtml(text) {
 export function coverSources(cover, sizes, { featured, search } = {}) {
   const candidates = coverSizes(cover).filter(([width]) => search ? width <= 480 : width > 120);
   if (featured && cover[0] === 'friends/sock.webp') candidates.push([1254, 'home/sock-1254.webp']);
-  const srcset = candidates.map(([width, path]) => `/assets/${path} ${width}w`).join(', ');
+  const srcset = candidates.map(([width, path]) => `/images/${path} ${width}w`).join(', ');
   return ` srcset="${srcset}" sizes="${sizes}"`;
 }
 
@@ -51,7 +51,7 @@ function renderCover(cover, { className, sizes, marker = false, describe = false
   if (marker && !profiles[image]) throw new Error(`Missing outline for ${image}. Run node scripts/export-covers.mjs`);
   const outline = marker ? ` data-marker-cover="${profiles[image].join(' ')}"` : '';
   const load = priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
-  return `<img${outline} class="A_MaterialCover ${className}" src="/assets/${image}"${srcset} width="${width}" height="${height}" alt="${describe ? escapeHtml(description ?? '') : ''}" ${load}>`;
+  return `<img${outline} class="A_MaterialCover ${className}" src="/images/${image}"${srcset} width="${width}" height="${height}" alt="${describe ? escapeHtml(description ?? '') : ''}" ${load}>`;
 }
 
 function plainLead(lead) {
@@ -124,13 +124,16 @@ function searchQuery({ header = false, label, placeholder }) {
 
 function searchGroup(key, title, options, header = false) {
   const id = `${header ? 'header-search' : 'catalog'}-${key}`;
+  const heading = header && key === 'actions'
+    ? `<span id="${id}" class="search-visually-hidden">${title}</span>`
+    : `<strong id="${id}">${title}</strong>`;
   const companionScope = header && key === 'types' ? ' data-companion-types hidden' : '';
   const tags = options.map(([value, label]) => {
     const articleOnly = header && !friendTagKeys.has(value);
     return `<label class="A_FilterOption" data-marker-selection${articleOnly ? ' data-article-only' : ''}><input type="checkbox" name="tag" value="${value}"><span data-marker-title>${escapeHtml(label)}</span></label>`;
   });
   return `<div class="C_SearchTags${header ? '' : searchSheet}" role="group" aria-labelledby="${id}"${companionScope}>
-          <strong id="${id}">${title}</strong>
+          ${heading}
           ${tags.join('\n          ')}
         </div>`;
 }
@@ -314,7 +317,7 @@ function headerSearch(prefix) {
           <legend class="search-visually-hidden">Что искать</legend>
           ${headerSearchScopes()}
         </fieldset>
-        ${searchGroup('actions', 'Хочется…', actionTags, true)}
+        ${searchGroup('actions', 'Действия', actionTags, true)}
         ${searchGroup('types', 'Кто рядом', companionTypes, true)}
       </form>
       <section id="header-search-results" class="S_HeaderSearchResults" aria-label="Результаты поиска">

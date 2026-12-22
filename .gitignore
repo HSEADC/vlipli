@@ -6,8 +6,8 @@ dist/
 !.env.example
 
 # HTML, который Vite собирает из материалов
-/stories/
-/object-friend.html
+/src/pages/stories/
+/src/pages/object-friend.html
 
 # Локальные материалы и отчёты
 /artwork/
@@ -17,5 +17,13 @@ dist/
 /portfolio/
 /.playwright-cli/
 /docs/
+
+# Локальные инструкции и настройки ассистентов
+/.agents/
+/.codex/
+/.kilo/
+/.claude/
+/.opencode/
 /AGENTS.md
+/CLAUDE.md
 /opencode.jsonc*

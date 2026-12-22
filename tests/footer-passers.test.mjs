@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { advancePasser, arrangePassers } from '../footer-passers.js';
-import { characters, pressPose } from '../paper-passers.js';
-import { overlaps, randomFor } from '../paper-space.js';
+import { advancePasser, arrangePassers } from '../src/javascripts/animation/footer-passers.js';
+import { characters, pressPose } from '../src/javascripts/animation/paper-passers.js';
+import { overlaps, randomFor } from '../src/javascripts/animation/paper-space.js';
 
 const names = Object.keys(characters).filter((name) => characters[name].label);
 

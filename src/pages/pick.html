@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Подбери статью о разговоре или познакомься с необычным другом по тому, чего тебе сейчас хочется.">
+    <title>Что тебе сейчас хочется? — Влипли</title>
+    <script>
+      document.documentElement.dataset.pickerLoading = '';
+      document.addEventListener('DOMContentLoaded', () => {
+        delete document.documentElement.dataset.pickerLoading;
+      }, { once: true });
+    </script>
+    <link rel="icon" href="/images/sun.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/components/catalog.css">
+    <link rel="stylesheet" href="/stylesheets/pages/pick.css">
+    <script type="module" src="/javascripts/pages/pick.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#picker">К подбору</a>
+
+    <div class="W_PageShell" id="top" tabindex="-1">
+      <header class="S_SiteHeader">
+        <a class="A_SiteName" href="./">Влипли</a>
+        <nav class="C_PrimaryNavigation" aria-label="Разделы медиа">
+          <a class="A_NavigationLink" href="./friends.html">Подборки друзей</a>
+          <a class="A_NavigationLink" href="./articles.html">Статьи</a>
+          <a class="A_NavigationLink" href="./about.html">О проекте</a>
+        </nav>
+      </header>
+
+      <main class="S_MaterialPicker" id="picker" tabindex="-1" data-picker>
+        <header class="M_PickerHeading">
+          <h1 class="display-title">Что тебе сейчас хочется?</h1>
+          <!-- doodle:sparkles -->
+          <!-- picker-modes -->
+        </header>
+
+        <!-- picker-workspace -->
+      </main>
+
+      <!-- site-footer -->
+    </div>
+  </body>
+</html>

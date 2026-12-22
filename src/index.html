@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru" class="review-document">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Влипли — русскоязычное медиа об общении, дружбе и необычных компаньонах.">
+    <title>Влипли — медиа о дружбе</title>
+    <link rel="icon" href="/images/sun.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/pages/plant-review.css">
+    <link rel="stylesheet" href="/stylesheets/pages/home.css">
+    <link rel="stylesheet" href="/stylesheets/components/catalog.css">
+    <script type="module" src="/javascripts/index.js"></script>
+    <script type="module" src="/javascripts/animation/site-motion.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#materials">К материалам</a>
+
+    <div class="W_PageShell review-shell home-shell" id="top" tabindex="-1">
+      <header class="S_SiteHeader">
+        <a class="A_SiteName" href="./" aria-current="page">Влипли</a>
+        <nav class="C_PrimaryNavigation" aria-label="Разделы медиа">
+          <a class="A_NavigationLink" href="./friends.html">Подборки друзей</a>
+          <a class="A_NavigationLink" href="./articles.html">Статьи</a>
+          <a class="A_NavigationLink" href="./about.html">О проекте</a>
+        </nav>
+      </header>
+
+      <main class="W_HomeLayout" id="materials" tabindex="-1" data-paper-clay="home">
+        <h1 class="home-heading">Влипли — медиа об общении и дружбе</h1>
+        <section class="S_Featured" aria-label="Избранные материалы">
+          <div class="W_FeatureTrack" id="feature-track">
+            <!-- home-banners -->
+          </div>
+
+          <div class="C_FeatureControls" role="group" aria-label="Перелистывание материалов" hidden>
+            <button type="button" class="A_ArrowButton" data-step="-1" aria-controls="feature-track" aria-label="Предыдущий материал">←</button>
+            <button type="button" class="A_ArrowButton" data-step="1" aria-controls="feature-track" aria-label="Следующий материал">→</button>
+          </div>
+          <p class="home-visually-hidden" role="status" id="feature-status"></p>
+        </section>
+
+        <section class="S_HomeAbout W_PaperSurface" id="home-about" aria-labelledby="home-about-title">
+          <!-- doodle:plane -->
+          <a class="O_ProjectBanner" href="./about.html" aria-labelledby="home-about-title home-about-action">
+            <img src="/images/covers/240/articles/stone-v2.webp" srcset="/images/covers/240/articles/stone-v2.webp 240w, /images/covers/480/articles/stone-v2.webp 480w" sizes="(max-width: 39rem) 5rem, (max-width: 60rem) 7rem, 9rem" width="240" height="240" alt="Камень Лёша в коралловом шарфе" loading="lazy" decoding="async">
+            <h2 class="review-section-title" id="home-about-title"><mark class="marker-highlight">«Влипли»</mark> — медиа об общении и дружбе</h2>
+            <p>Как заговорить первым? Что написать другу после долгого перерыва? И при чём тут камень по имени Лёша?</p>
+            <span class="A_TextButton text-button" id="home-about-action">Как всё началось</span>
+          </a>
+        </section>
+
+        <section class="S_HomeQuick" aria-labelledby="home-situations-title">
+          <h2 class="home-visually-hidden" id="home-situations-title">Когда хочется общения</h2>
+          <!-- home-situations -->
+          <!-- doodle:chat -->
+        </section>
+
+        <section class="S_MaterialRail S_MaterialRail--home" aria-labelledby="home-friends-title">
+          <!-- home-friends-rail -->
+        </section>
+
+        <section class="S_HomeEvening" aria-labelledby="home-evening-title">
+          <div class="M_SectionHeading">
+            <h2 class="display-title" id="home-evening-title">Идеи на вечер</h2>
+            <div class="C_TextActions">
+              <a class="A_TextButton text-button" href="./articles.html">Все статьи</a>
+            </div>
+          </div>
+          <!-- doodle:moon -->
+          <!-- home-evening -->
+        </section>
+
+        <section class="S_HomePicker O_PickerEntry" id="home-picker" aria-labelledby="home-picker-title">
+          <div class="O_PickerEntry__art" aria-hidden="true">
+            <picture>
+              <source media="(width < 40rem)" srcset="/images/home/picker-circle-v2-poster-640.webp">
+              <img src="/images/home/picker-circle-v2-poster-960.webp"
+                sizes="auto, 72rem" width="960" height="960" alt="" loading="lazy" decoding="async">
+            </picture>
+            <video width="960" height="960" muted loop playsinline preload="none" tabindex="-1"
+              data-webm="./assets/home/picker-circle-v2-loop-960.webm" data-mp4="./assets/home/picker-circle-v2-loop-960.mp4"
+              data-mobile-webm="./assets/home/picker-circle-v2-loop-640.webm" data-mobile-mp4="./assets/home/picker-circle-v2-loop-640.mp4"></video>
+          </div>
+          <div class="O_PickerEntry__copy">
+            <h2 class="display-title" id="home-picker-title">Что тебе <span class="O_PickerEntry__question" data-marker-static><span data-marker-title>сейчас хочется?</span></span></h2>
+            <p class="body-large">Выбери ситуацию — найдём статью или друга</p>
+            <a class="A_TextButton text-button" data-pick-entry href="./pick.html">Подобрать по ситуации</a>
+          </div>
+        </section>
+
+        <section class="S_HomeMore" aria-labelledby="home-more-title">
+          <div class="M_SectionHeading">
+            <h2 class="display-title" id="home-more-title">Ещё статьи</h2>
+            <div class="C_TextActions">
+              <a class="A_TextButton text-button" href="./articles.html">Все статьи</a>
+            </div>
+          </div>
+          <!-- doodle:kite -->
+          <!-- home-more -->
+        </section>
+
+        <section class="S_HomeSignup W_PaperSurface" id="subscribe" aria-labelledby="home-signup-title">
+          <!-- doodle:letter -->
+          <div class="M_SignupCopy">
+            <h2 class="display-title" id="home-signup-title">Новые материалы «Влипли»</h2>
+            <p>Оставь почту, чтобы получать анонсы статей и подборок друзей.</p>
+          </div>
+
+          <form class="C_SignupForm" action="https://formspree.io/f/xwlblwav" method="post">
+            <label for="home-signup-email">Электронная почта</label>
+            <div class="M_SignupControls">
+              <input class="A_EmailInput" id="home-signup-email" type="email" name="email" autocomplete="email" required>
+              <p class="A_SignupStatus" id="home-signup-status" role="status"><span data-marker-tone="rose"></span></p>
+              <button class="A_TextButton text-button" type="submit">Подписаться</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <!-- home-material-templates -->
+      <!-- site-footer -->
+    </div>
+  </body>
+</html>

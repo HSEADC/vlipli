@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { blocksLane, nearestFreeTop, overlaps, paperCrossings, passerLanes } from '../paper-space.js';
+import { blocksLane, nearestFreeTop, overlaps, paperCrossings, passerLanes } from '../src/javascripts/animation/paper-space.js';
 
 const paper = { width: 400, height: 900 };
 const settings = { wanted: 108, minimum: 32, random: () => .5 };

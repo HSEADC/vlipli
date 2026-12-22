@@ -1,0 +1,230 @@
+:root {
+  --action-inset: .25rem;
+  --action-padding-block: .5rem;
+  --action-bracket: .375rem;
+  --button-shadow: 0 2px 4px rgb(0 0 0 / 15%);
+}
+
+:is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear) {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .375rem;
+  min-block-size: 2.5rem;
+  max-inline-size: 100%;
+  padding: var(--action-padding-block) var(--control-padding);
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:is(.A_TextButton, .text-button) {
+  background: transparent;
+  color: inherit;
+  font: var(--type-button);
+  letter-spacing: var(--tracking-accent);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Leave a 4px gap between each 6px bracket and the label at the default size. */
+:is(.A_TextButton, .text-button, .A_SiteClock) {
+  padding-inline: calc(2 * var(--action-inset) + var(--action-bracket));
+}
+
+:is(.A_TextButton, .text-button, .A_SiteClock)::after {
+  content: "";
+  position: absolute;
+  inset: var(--action-padding-block) var(--action-inset);
+  border: .125em solid currentColor;
+  mask-image: linear-gradient(to right, #000 var(--action-bracket), transparent var(--action-bracket) calc(100% - var(--action-bracket)), #000 0);
+  pointer-events: none;
+}
+
+.A_SiteClock::after { border-width: 1px; }
+
+@media (forced-colors: none) {
+  :is(.A_TextButton, .text-button)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: .3125rem 0;
+    background: var(--button-marker, #ffe68a);
+    /* Invert the paper cutout from the editorial highlighter, including its half-tones. */
+    mask-image: linear-gradient(#000 0 0), url("/images/markers/ink-highlight.svg");
+    mask-composite: exclude;
+    mask-size: 100% 100%;
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    pointer-events: none;
+  }
+
+  :is(.A_TextButton, .text-button):is([aria-expanded="true"], [aria-pressed="true"], [data-highlight])::before {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+
+  @media (hover: hover) {
+    .O_ProjectBanner:hover .text-button::before,
+    :is(.A_TextButton, .text-button):hover:not(:disabled, [aria-disabled="true"])::before {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :is(.A_TextButton, .text-button)::before {
+        transition: opacity 200ms ease-out, clip-path 0s 200ms;
+      }
+
+      .O_ProjectBanner:hover .text-button::before,
+      :is(.A_TextButton, .text-button):hover::before {
+        transition: clip-path 320ms cubic-bezier(.27, .05, .69, .96);
+      }
+    }
+  }
+}
+
+.A_IconButton {
+  background-color: #000;
+  color: var(--paper);
+  box-shadow: var(--button-shadow);
+}
+
+.C_TextActions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+
+:is(.A_IconButton, .A_ArrowButton, .A_SearchClear) {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  font: 400 1.375rem/1 system-ui, sans-serif;
+}
+
+.A_ArrowButton,
+.A_SearchClear {
+  appearance: none;
+  background: none;
+  color: var(--ink);
+}
+
+.A_ArrowButton { font-size: 1.625rem; }
+
+.A_IconButton img { filter: brightness(0) invert(1); }
+
+@media (hover: hover) {
+  :where(:root:not([data-card-markers])) :is(.A_IconButton, .A_ArrowButton, .A_SearchClear):where(:hover:not(:disabled)) {
+    outline: 2px solid #d84b3f;
+    outline-offset: 3px;
+  }
+}
+
+.A_IconButton:is(:active, [aria-expanded="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+  background-color: #393939;
+}
+
+.A_IconButton:disabled {
+  background-color: var(--ink-rule);
+  box-shadow: none;
+}
+
+:is(.A_TextButton, .text-button, .A_IconButton, .A_SearchClear):disabled {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+.A_ArrowButton:disabled {
+  color: rgb(var(--ink-rgb) / 40%);
+  cursor: default;
+}
+
+:is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton):focus-visible,
+a:focus-visible > .text-button {
+  outline: 2px solid var(--button-focus, var(--ink));
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  :is(.A_TextButton, .text-button) { min-block-size: 2.75rem; }
+}
+
+:is(.A_SearchInput, .A_EmailInput) {
+  appearance: none;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.A_SearchInput::placeholder { color: inherit; opacity: 1; }
+.A_SearchInput::-webkit-search-cancel-button { appearance: none; }
+
+.A_FilterOption {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
+  padding: var(--action-padding-block) var(--control-padding);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.A_FilterOption > input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: none) {
+  :where(a[href], button, input, [tabindex="-1"]):focus { outline: none; }
+
+  :is(a[href], button):focus-visible:not(:where(
+    [data-card-markers] [data-card-marker], [data-card-markers] [data-card-marker-link],
+    .A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear
+  )) {
+    background-color: var(--keyboard-control-fill, rgb(var(--ink-rgb) / 10%));
+  }
+
+  .A_SearchInput:focus-visible { box-shadow: inset 0 -1px currentColor; }
+}
+
+@media (forced-colors: active) {
+  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear) {
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
+  }
+
+  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear):focus-visible,
+  a:focus-visible > .text-button {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .text-button:is([aria-expanded="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+    text-decoration: underline;
+  }
+
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .A_IconButton img { filter: none; }
+}
+
+@media (forced-colors: active) and (hover: hover) {
+  :is(.A_TextButton, .text-button, .A_IconButton, .A_ArrowButton, .A_SearchClear):hover:not(:disabled) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

@@ -3,11 +3,11 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { materials } from '../content/catalog.mjs';
-import { markerProfile } from '../marker-profile.js';
+import { materials } from '../src/javascripts/data/catalog.mjs';
+import { markerProfile } from '../src/javascripts/components/marker-profile.js';
 import { coverSizes } from './cover-sizes.mjs';
 
-const assets = new URL('../public/assets/', import.meta.url);
+const assets = new URL('../src/images/', import.meta.url);
 const profiles = {};
 for (const { cover } of materials) {
   if (!cover || profiles[cover[0]]) continue;

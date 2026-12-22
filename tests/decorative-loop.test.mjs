@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setImmediate } from 'node:timers/promises';
-import { mountDecorativeLoop } from '../decorative-loop.js';
+import { mountDecorativeLoop } from '../src/javascripts/animation/decorative-loop.js';
 
 function setup({ reduced = false, saveData = false, webm = true, denyPlay = false, picker = false } = {}) {
   const requests = [];

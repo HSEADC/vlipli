@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createMotionTransport } from '../motion-transport.js';
+import { createMotionTransport } from '../src/javascripts/pages/motion-transport.js';
 
 class Video extends EventTarget {
   constructor() {

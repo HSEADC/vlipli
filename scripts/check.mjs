@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { materials } from '../content/catalog.mjs';
-import { pages, renderPage } from '../vite.config.js';
+import { materials } from '../src/javascripts/data/catalog.mjs';
+import { pages, pageSource, pagesRoot, renderPage, sourceRoot } from '../vite.config.js';
 import { renderStories } from './render-stories.mjs';
 
 const checkBuild = process.argv.includes('--dist');
-const root = new URL(checkBuild ? '../dist/' : '../', import.meta.url);
-const assets = new URL(checkBuild ? 'assets/' : 'public/assets/', root);
-const site = new URL(checkBuild ? 'http://localhost/Chinatown/' : 'http://localhost/');
+const root = checkBuild ? new URL('../dist/', import.meta.url) : sourceRoot;
+const assets = new URL(checkBuild ? 'assets/' : '../public/assets/', root);
+const site = new URL(checkBuild ? 'http://localhost/vlipli/' : 'http://localhost/');
 const pageIds = new Map();
 const pageContents = new Map();
 const localFiles = new Set();
@@ -21,10 +21,10 @@ for (const { kind, slug, related = [] } of materials) {
     assert(material && (material.kind === 'article') === (kind === 'article'), `Related material ${next} is outside the section of ${slug}`);
   }
 }
-if (!checkBuild) await renderStories();
+if (!checkBuild) await renderStories(pagesRoot);
 
 for (const page of pages) {
-  const source = await readFile(new URL(page, root), 'utf8');
+  const source = await readFile(checkBuild ? new URL(page, root) : pageSource(page), 'utf8');
   const html = checkBuild ? source : renderPage(source, page);
   assert.equal([...html.matchAll(/\bdata-pick-entry\b/g)].length, pagesWithoutPicker.has(page) ? 0 : 1, `Picker links in ${page}`);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
@@ -50,6 +50,15 @@ for (const { kind, slug, href, cover } of materials) {
   assert.equal(new Set(sources).size, figures.length, `Repeated illustration in ${href}`);
 }
 
+function checkLink(href, page) {
+  const url = new URL(href, new URL(page, site));
+  if (url.origin !== site.origin) return;
+  assert(url.pathname.startsWith(site.pathname), `Link leaves the site's base path: ${href} in ${page}`);
+  const target = url.pathname.slice(site.pathname.length) || 'index.html';
+  if (url.hash) assert(pageIds.get(target)?.has(url.hash.slice(1)), `Missing anchor ${href} in ${page}`);
+  localFiles.add(target);
+}
+
 for (const [page, html] of pageContents) {
   const paths = [...html.matchAll(/\b(?:src|href)="([^"]+)"/g)].map(([, href]) => href);
   for (const [, path] of html.matchAll(/\bdata-(?:mobile-)?(?:webm|mp4)="([^"]+)"/g)) paths.push(path);
@@ -57,33 +66,25 @@ for (const [page, html] of pageContents) {
     for (const item of set.split(',')) paths.push(item.trim().split(/\s+/)[0]);
   }
 
-  for (const href of paths) {
-    const url = new URL(href, new URL(page, site));
-    if (url.origin !== site.origin) continue;
-    assert(url.pathname.startsWith(site.pathname), `Link leaves the site's base path: ${href} in ${page}`);
-    const target = url.pathname.slice(site.pathname.length) || 'index.html';
-    if (url.hash) assert(pageIds.get(target)?.has(url.hash.slice(1)), `Missing anchor ${href} in ${page}`);
-    localFiles.add(target);
-  }
+  for (const href of paths) checkLink(href, page);
 }
 
-if (!checkBuild) {
-  for (const dir of ['./', 'scripts/', 'content/']) {
-    const folder = new URL(dir, root);
-    for (const name of await readdir(folder)) {
-      if (!/\.(?:css|m?js)$/.test(name)) continue;
-      const file = new URL(name, folder);
-      const source = await readFile(file, 'utf8');
-      if (dir === './') {
-        assert(!/figma\.com\/api\/mcp\/asset|\/Users\/|\.\.\/\.\.\//.test(source), 'External project dependency in ' + name);
+const folders = checkBuild ? ['assets/'] : ['stylesheets/', 'javascripts/', '../scripts/'];
+for (const dir of folders) {
+  for (const name of await readdir(new URL(dir, root), { recursive: true })) {
+    if (!/\.(?:css|m?js)$/.test(name)) continue;
+    if (checkBuild && !name.endsWith('.css')) continue;
+    const file = new URL(dir + name, root);
+    const source = await readFile(file, 'utf8');
+    if (!checkBuild && dir !== '../scripts/') {
+      assert(!/figma\.com\/api\/mcp\/asset|\/Users\/|\.\.\/\.\.\//.test(source), 'External project dependency in ' + name);
+    }
+    if (name.endsWith('.css')) {
+      for (const [, path] of source.matchAll(/(?:\burl\(["']?|@import\s+["'])([^"')]+)/g)) {
+        checkLink(path, dir + name);
       }
-      if (name.endsWith('.css')) {
-        for (const [, path] of source.matchAll(/\burl\(["']?\/?([^"')]+)["']?\)/g)) {
-          localFiles.add(path);
-        }
-      } else {
-        execFileSync(process.execPath, ['--check', fileURLToPath(file)], { stdio: 'inherit' });
-      }
+    } else {
+      execFileSync(process.execPath, ['--check', fileURLToPath(file)], { stdio: 'inherit' });
     }
   }
 }
@@ -99,8 +100,9 @@ for (const { id, files } of manifest.plants) {
 }
 
 for (const path of localFiles) {
-  const file = path.startsWith('assets/') ? new URL(path.slice('assets/'.length), assets) : new URL(path, root);
+  const file = !checkBuild && pages.includes(path) ? pageSource(path)
+    : path.startsWith('assets/') ? new URL(path.slice('assets/'.length), assets) : new URL(path, root);
   assert((await stat(file)).size > 0, `Missing or empty file: ${path}`);
 }
 
-console.log(`Проверены ${checkBuild ? 'страницы сборки в /Chinatown/' : 'страницы проекта'} (${pages.length}), локальные ресурсы (${localFiles.size}), ссылки, якоря и манифест анимаций.`);
+console.log(`Проверены ${checkBuild ? 'страницы сборки в ' + site.pathname : 'страницы проекта'} (${pages.length}), локальные ресурсы (${localFiles.size}), ссылки, якоря и манифест анимаций.`);

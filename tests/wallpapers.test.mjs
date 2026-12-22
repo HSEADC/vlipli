@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { renderPage, pages } from '../vite.config.js';
-import { wallpapers } from '../content/wallpapers.mjs';
-import icons from '../content/pattern-icons.json' with { type: 'json' };
-import { START, arrange, tile, shift } from '../pattern.js';
+import { wallpapers } from '../src/javascripts/data/wallpapers.mjs';
+import icons from '../src/javascripts/data/pattern-icons.json' with { type: 'json' };
+import { START, arrange, tile, shift } from '../src/javascripts/pages/pattern.js';
 
 const assets = new URL('../public/assets/wallpapers/', import.meta.url);
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFeatureWheel } from '../feature-wheel.js';
+import { createFeatureWheel } from '../src/javascripts/components/feature-wheel.js';
 
 test('a strong horizontal swipe with several peaks advances only once', () => {
   const step = createFeatureWheel();

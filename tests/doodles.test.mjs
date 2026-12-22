@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { renderCatalog } from '../scripts/render-catalog.mjs';
-import { markerInk } from '../marker-ink.js';
-import { materials } from '../content/catalog.mjs';
+import { markerInk } from '../src/javascripts/components/marker-ink.js';
+import { materials } from '../src/javascripts/data/catalog.mjs';
 import { coverSpots, renderDoodles } from '../scripts/render-doodles.mjs';
 
 test('the UI kit shows each drawing once with a label and an empty image description', async () => {
-  const files = await readdir(new URL('../graphics/markers/', import.meta.url));
+  const files = await readdir(new URL('../src/images/markers/', import.meta.url));
   const gallery = renderDoodles('<!-- ui-doodles -->');
-  const examples = [...gallery.matchAll(/<li><img [^>]+src="\/graphics\/markers\/([^"]+)"[^>]* alt=""[^>]*>([^<]+)<\/li>/g)];
+  const examples = [...gallery.matchAll(/<li><img [^>]+src="\/images\/markers\/([^"]+)"[^>]* alt=""[^>]*>([^<]+)<\/li>/g)];
   assert.deepEqual(examples.map(([, file]) => file).sort(), files.filter((file) => file.startsWith('doodle-')).sort());
 });
 
@@ -27,7 +27,7 @@ test('each carousel template keeps the main image first and the matching drawing
 });
 
 test('standalone artwork embeds the shared marker grain, including without JavaScript', async () => {
-  const folder = new URL('../graphics/markers/', import.meta.url);
+  const folder = new URL('../src/images/markers/', import.meta.url);
   for (const file of await readdir(folder)) {
     if (!file.startsWith('doodle-')) continue;
     const source = await readFile(new URL(file, folder), 'utf8');

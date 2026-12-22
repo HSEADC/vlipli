@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { actionTags, cardTagGroups, companionTypes, materials, tagLabels } from '../content/catalog.mjs';
+import { actionTags, cardTagGroups, companionTypes, materials, tagLabels } from '../src/javascripts/data/catalog.mjs';
 import { renderCatalog, renderMaterialCards } from '../scripts/render-catalog.mjs';
-import { catalogStatus, filterCatalog, indexCatalog, searchTagKey } from '../catalog.js';
+import { catalogStatus, filterCatalog, indexCatalog, searchTagKey } from '../src/javascripts/components/catalog.js';
 
 test('each filter tag belongs to one group with a distinct marker color', () => {
   const keys = cardTagGroups.flatMap(({ tags }) => tags);

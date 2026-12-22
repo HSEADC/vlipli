@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { materials } from '../content/catalog.mjs';
-import { markerProfile, outlineDirections } from '../marker-profile.js';
+import { materials } from '../src/javascripts/data/catalog.mjs';
+import { markerProfile, outlineDirections } from '../src/javascripts/components/marker-profile.js';
 import { renderCatalog, renderMaterialCards, renderMaterialRail } from '../scripts/render-catalog.mjs';
 
 test('marker distances follow solid pixels and the aspect ratio, ignoring soft shadows', () => {
@@ -27,7 +27,7 @@ test('search offers small previews and the rail carries a complete outline for e
     const profile = rail.match(/data-marker-cover="([^"]+)"/)[1].split(' ').map(Number);
     assert.equal(profile.length, outlineDirections.length, material.slug);
     assert.ok(profile.every(Number.isFinite), material.slug);
-    assert.ok(rail.includes(`/assets/${material.cover[0]} ${material.cover[1]}w`), material.slug);
+    assert.ok(rail.includes(`/images/${material.cover[0]} ${material.cover[1]}w`), material.slug);
   }
 });
 

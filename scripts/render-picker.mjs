@@ -1,5 +1,5 @@
-import { articleSituations, materials } from '../content/catalog.mjs';
-import { pickerModes } from '../content/picker.mjs';
+import { articleSituations, materials } from '../src/javascripts/data/catalog.mjs';
+import { pickerModes } from '../src/javascripts/data/picker.mjs';
 import { escapeHtml, renderMaterialCards } from './render-catalog.mjs';
 
 const bySlug = new Map(materials.map((material) => [material.slug, material]));

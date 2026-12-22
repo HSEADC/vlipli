@@ -1,5 +1,5 @@
 import { parse, serializeOuter } from 'parse5';
-import { bindWords } from '../typography.js';
+import { bindWords } from '../src/javascripts/components/typography.js';
 
 const inline = new Set(['a', 'b', 'em', 'i', 'mark', 'small', 'span', 'strong', 'time', 'u']);
 const skip = new Set(['head', 'script', 'style', 'svg', 'textarea', 'pre', 'code', 'kbd', 'samp']);

@@ -1,9 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { materials } from '../content/catalog.mjs';
-import { stories } from '../content/friend-stories.mjs';
+import { materials } from '../src/javascripts/data/catalog.mjs';
+import { stories } from '../src/javascripts/data/friend-stories.mjs';
 import { escapeHtml, coverSources, renderMaterialRail } from './render-catalog.mjs';
 
-const root = new URL('../', import.meta.url);
 const bySlug = new Map(materials.map((material) => [material.slug, material]));
 const factIcons = ['friend-look.svg', 'friend-detail.svg', 'friend-do.svg'];
 
@@ -25,9 +24,9 @@ function renderParagraph(text, marker) {
 
 function renderIllustration({ image, caption }) {
   const [file, width, height, alt, small] = image;
-  const sources = small ? ` srcset="/assets/${small[0]} ${small[1]}w, /assets/${file} ${width}w" sizes="(max-width: 39rem) calc(100vw - 32px), 36rem"` : '';
+  const sources = small ? ` srcset="/images/${small[0]} ${small[1]}w, /images/${file} ${width}w" sizes="(max-width: 39rem) calc(100vw - 32px), 36rem"` : '';
   return `<figure class="editorial-story__illustration">
-              <img src="/assets/${file}"${sources} width="${width}" height="${height}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
+              <img src="/images/${file}"${sources} width="${width}" height="${height}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
               <figcaption>${formatText(caption)}</figcaption>
             </figure>`;
 }
@@ -47,7 +46,7 @@ function renderRelatedFriends(related, base) {
   const cards = related.map((slug) => {
     const next = bySlug.get(slug);
     const cover = next.cover
-      ? `<img src="/assets/${next.cover[0]}"${coverSources(next.cover, 'auto, 12rem')} width="${next.cover[1]}" height="${next.cover[2]}" alt="" loading="lazy" decoding="async">`
+      ? `<img src="/images/${next.cover[0]}"${coverSources(next.cover, 'auto, 12rem')} width="${next.cover[1]}" height="${next.cover[2]}" alt="" loading="lazy" decoding="async">`
       : '';
     return `            <li><a class="friend-card" data-card-marker href="${base}${next.href}">
               ${cover}
@@ -72,7 +71,7 @@ function renderCompanion(story, base) {
   const { title, lead, opening, caption, sections, cover, related, facts, together, excerpt = [lead] } = story;
   const [image, width, height, alt] = cover;
   const overview = facts.map((fact, index) => `            <li>
-              <img src="/assets/plant-review/${factIcons[index]}" width="64" height="64" alt="">
+              <img src="/images/plant-review/${factIcons[index]}" width="64" height="64" alt="">
               <p class="display-title">${escapeHtml(fact)}</p>
             </li>`).join('\n');
   const preview = excerpt.map((text, index) => `              ${renderParagraph(text, index === 0 ? 'ℬ' : '¶')}`).join('\n');
@@ -89,7 +88,7 @@ function renderCompanion(story, base) {
 
         <figure class="review-stage">
           <div class="review-portrait-frame">
-            <img class="review-portrait" src="/assets/${image}" width="${width}" height="${height}" alt="${escapeHtml(alt)}" fetchpriority="high">
+            <img class="review-portrait" src="/images/${image}" width="${width}" height="${height}" alt="${escapeHtml(alt)}" fetchpriority="high">
             <!-- cover-doodle:${story.slug} -->
           </div>
         </figure>
@@ -121,7 +120,7 @@ function renderArticle(story, base) {
   if (relatedFriend && (!friend || friend.kind === 'article')) throw new Error(`Unknown related friend: ${relatedFriend}`);
   const illustration = cover ? `
           <figure class="editorial-story__cover">
-            <img src="/assets/${cover[0]}"${coverSources(cover, '(max-width: 27rem) calc(100vw - 32px), 25rem')} width="${cover[1]}" height="${cover[2]}" alt="${escapeHtml(cover[3])}" fetchpriority="high">
+            <img src="/images/${cover[0]}"${coverSources(cover, '(max-width: 27rem) calc(100vw - 32px), 25rem')} width="${cover[1]}" height="${cover[2]}" alt="${escapeHtml(cover[3])}" fetchpriority="high">
             <!-- cover-doodle:${story.slug} -->
           </figure>
 ` : '';
@@ -163,11 +162,11 @@ function renderStory(story) {
   const base = story.file ? './' : '../';
   const isArticle = kind === 'article';
   const content = isArticle ? renderArticle(story, base) : renderCompanion(story, base);
-  const highlightStyle = content.includes('class="marker-highlight"') ? '\n    <link rel="stylesheet" href="/markers.css">' : '';
-  const underlineStyle = content.includes('class="marker-underline"') ? '\n    <link rel="stylesheet" href="/marker-underline.css">' : '';
+  const highlightStyle = content.includes('class="marker-highlight"') ? '\n    <link rel="stylesheet" href="/stylesheets/components/markers.css">' : '';
+  const underlineStyle = content.includes('class="marker-underline"') ? '\n    <link rel="stylesheet" href="/stylesheets/components/marker-underline.css">' : '';
 
   return `<!doctype html>
-<!-- Generated from content/friend-stories.mjs by scripts/render-stories.mjs. -->
+<!-- Generated from src/javascripts/data/friend-stories.mjs by scripts/render-stories.mjs. -->
 <html lang="ru" class="review-document">
   <head>
     <meta charset="UTF-8">
@@ -175,11 +174,11 @@ function renderStory(story) {
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="${escapeHtml(lead.replace(/\*\*|==|__/g, ''))}">
     <title>${escapeHtml(title)} — Влипли</title>
-    <link rel="icon" href="/assets/sun.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/plant-review.css">${highlightStyle}${underlineStyle}
-    <script type="module" src="/site-motion.js"></script>
-    <script type="module" src="/app.js"></script>
+    <link rel="icon" href="/images/sun.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <link rel="stylesheet" href="/stylesheets/pages/plant-review.css">${highlightStyle}${underlineStyle}
+    <script type="module" src="/javascripts/animation/site-motion.js"></script>
+    <script type="module" src="/javascripts/pages/review.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#story-title">К материалу</a>
@@ -202,7 +201,7 @@ ${content}
 `;
 }
 
-export async function renderStories() {
+export async function renderStories(root) {
   await mkdir(new URL('stories/', root), { recursive: true });
   await Promise.all(stories.map(async (story) => {
     const output = new URL(pathFor(story), root);

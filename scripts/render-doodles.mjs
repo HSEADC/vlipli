@@ -1,5 +1,5 @@
-import { materials } from '../content/catalog.mjs';
-import { outlineDirections } from '../marker-profile.js';
+import { materials } from '../src/javascripts/data/catalog.mjs';
+import { outlineDirections } from '../src/javascripts/components/marker-profile.js';
 import profiles from './cover-profiles.json' with { type: 'json' };
 
 const drawings = {
@@ -50,7 +50,7 @@ const bySlug = new Map(materials.map((item) => [item.slug, item]));
 
 function drawing(name, placement = '') {
   if (!Object.hasOwn(drawings, name)) throw new Error(`Unknown drawing: ${name}`);
-  return `<img class="A_Doodle"${placement} src="/graphics/markers/doodle-${name}.svg" width="100" height="100" alt="" loading="lazy" decoding="async">`;
+  return `<img class="A_Doodle"${placement} src="/images/markers/doodle-${name}.svg" width="100" height="100" alt="" loading="lazy" decoding="async">`;
 }
 
 function coverDrawing(slug, banner) {

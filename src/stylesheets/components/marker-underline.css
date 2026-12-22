@@ -1,0 +1,15 @@
+.marker-underline {
+  padding-inline: .07em;
+  padding-block-end: .15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: url("/images/markers/ink-underline.svg") center bottom / 100% .22em no-repeat;
+}
+
+@media (forced-colors: active), print {
+  .marker-underline {
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+}

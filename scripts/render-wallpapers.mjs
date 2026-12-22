@@ -1,4 +1,4 @@
-import { wallpapers } from '../content/wallpapers.mjs';
+import { wallpapers } from '../src/javascripts/data/wallpapers.mjs';
 import { escapeHtml } from './render-catalog.mjs';
 
 function wallpaper([file, title, alt], index) {
@@ -7,8 +7,8 @@ function wallpaper([file, title, alt], index) {
   return `<li class="O_Wallpaper" data-paper-settle>
             <a class="A_WallpaperPreview" href="${original}" aria-label="Рассмотреть «${name}»">
               <picture>
-                <source media="(max-width: 46rem)" srcset="./assets/wallpapers/mobile/${file}.webp">
-                <img src="./assets/wallpapers/preview/${file}.webp" width="1120" height="794" alt="${escapeHtml(alt)}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
+                <source media="(max-width: 46rem)" srcset="/images/wallpapers/mobile/${file}.webp">
+                <img src="/images/wallpapers/preview/${file}.webp" width="1120" height="794" alt="${escapeHtml(alt)}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
               </picture>
             </a>
             <div class="M_WallpaperCaption">

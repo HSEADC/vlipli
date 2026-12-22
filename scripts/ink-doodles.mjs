@@ -1,9 +1,9 @@
 // Reapply the shared marker after editing the brush. Keep the SVGs
 // self-contained so a saved drawing looks the same outside the website.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { markerInk } from '../marker-ink.js';
+import { markerInk } from '../src/javascripts/components/marker-ink.js';
 
-const folder = new URL('../graphics/markers/', import.meta.url);
+const folder = new URL('../src/images/markers/', import.meta.url);
 for (const name of await readdir(folder)) {
   if (!/^doodle-.*\.svg$/.test(name)) continue;
   const file = new URL(name, folder);

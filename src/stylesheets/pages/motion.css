@@ -1,0 +1,100 @@
+@import "../components/ui-controls.css";
+@import "../components/typography.css";
+@import "../components/site-footer.css";
+
+:root { --muted: var(--ink-muted); --line: var(--ink-rule); --soft: var(--ink-wash); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--paper); scroll-padding-block-start: calc(var(--site-masthead-size, var(--site-header-height)) + .75rem); }
+body { margin: 0; color: var(--ink); font: var(--type-reading); }
+a { color: inherit; text-underline-offset: .2em; }
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+.skip { --keyboard-control-fill: var(--ink); position: fixed; top: 12px; left: 12px; z-index: 10; padding: 12px 20px; background: var(--ink); color: var(--paper); transform: translateY(-160%); }
+.skip:focus { transform: none; }
+main { max-width: 1440px; margin: auto; padding: 0 48px; }
+.intro { padding-top: 16px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-items: end; }
+.gallery-context { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .75rem; margin-block-end: 1rem; font: var(--type-small); }
+.gallery-context p { margin: 0; color: var(--muted); }
+.eyebrow { grid-column: 1 / -1; margin: 0 0 12px; font: var(--type-small); text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; }
+h1 > span { color: var(--muted); }
+.lede { margin: 0 0 3px auto; max-width: 340px; color: var(--muted); }
+.gallery { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); grid-template-areas: 'specimen picker' 'specimen info'; grid-template-rows: auto 1fr; gap: 0 clamp(38px, 6vw, 100px); margin-top: 44px; }
+.specimen { min-width: 0; grid-area: specimen; }
+.stage { display: grid; aspect-ratio: 1; position: relative; width: 100%; background: var(--paper); }
+.stage > img, .stage > video { grid-area: 1 / 1; width: 100%; height: 100%; display: block; object-fit: contain; }
+.stage > video { visibility: hidden; pointer-events: none; }
+.stage[data-mode="video"] > video { visibility: visible; }
+.stage[data-mode="video"] > img { visibility: hidden; }
+.transport { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.play-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+.play { min-inline-size: 9rem; }
+#play-icon { font-size: .75rem; }
+.repeat { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font: var(--type-summary); }
+.repeat input { width: 17px; height: 17px; accent-color: var(--ink); }
+.repeat:has(> input:focus-visible), .scrubber:has(> input:focus-visible) > label { text-decoration: underline; }
+.time { margin-left: auto; white-space: nowrap; font: var(--type-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.scrub-row { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 16px; margin-top: 20px; }
+.scrubber { min-width: 0; }
+.scrubber label { display: flex; justify-content: space-between; gap: 8px; font: var(--type-small); color: var(--muted); }
+output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type="range"] { display: block; width: 100%; height: 32px; margin: 4px 0 0; accent-color: var(--ink); }
+.status { color: var(--muted); font: var(--type-small); min-height: 2.8em; margin: 12px 0 0; }
+.specimen-info { grid-area: info; }
+.plant-picker { display: grid; gap: 3px; grid-area: picker; padding-top: 8px; }
+.plant-picker a { display: grid; grid-template-columns: 70px 1fr 22px; gap: 18px; align-items: center; border-radius: 8px; padding: 8px 15px 8px 8px; text-decoration: none; border: 1px solid transparent; }
+.plant-picker a[aria-current] { background: var(--soft); border-color: var(--soft); }
+.plant-picker a:focus-visible { text-decoration: underline; }
+.plant-picker img { width: 70px; height: 70px; object-fit: contain; mix-blend-mode: multiply; }
+.number { color: var(--muted); font: var(--type-small); display: block; margin-bottom: 1px; font-variant-numeric: tabular-nums; }
+.selection { visibility: hidden; font-size: 20px; }
+[aria-current] .selection { visibility: visible; }
+.plant-description { margin-top: 34px; }
+.latin { margin: 0 0 10px; color: var(--muted); min-height: 20px; }
+.plant-description h2 { margin: 0 0 16px; }
+#description { margin: 0; min-height: 8em; }
+.motion-note { color: var(--muted); font: var(--type-summary); margin: 20px 0 0; }
+.sources { font: var(--type-small); margin: 18px 0 0; color: var(--muted); }
+.downloads { display: flex; flex-wrap: wrap; gap: 24px; padding-top: 22px; margin-top: 22px; border-top: 1px solid var(--line); }
+.gallery-pick { margin-block-start: 2rem; }
+.gallery-notes { margin-top: 58px; padding: 23px 0 28px; border-top: 1px solid var(--line); display: flex; gap: 30px; justify-content: space-between; align-items: start; color: var(--muted); font: var(--type-small); }
+.gallery-notes p { margin: 0; }
+.gallery-notes p:first-child { white-space: nowrap; }
+.gallery-notes p:last-child { max-width: 390px; }
+.gallery-notes span { margin: 0 7px; }
+.no-js { font: var(--type-summary); }
+@media (max-width: 920px) {
+  main { padding: 0 28px; }
+  .intro { column-gap: 24px; }
+  .gallery { gap: 0 30px; grid-template-columns: minmax(0, 1.2fr) minmax(260px, 1fr); }
+  .play-row { gap: .5rem .75rem; }
+  .plant-picker a { grid-template-columns: 56px 1fr 18px; gap: 10px; }
+  .plant-picker img { width: 56px; height: 56px; }
+}
+@media (max-width: 660px) {
+  main { padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
+  .intro { padding-top: 8px; display: block; }
+  .eyebrow { margin-bottom: 13px; }
+  .lede { margin: 18px 0 0; max-width: none; font: var(--type-summary); }
+  .gallery { display: flex; flex-direction: column; gap: 32px; margin-top: 32px; }
+  .specimen-info { display: contents; }
+  .plant-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding-top: 0; }
+  .plant-picker a { display: flex; flex-direction: column; gap: 5px; padding: 8px 4px 11px; font: var(--type-small); }
+  .plant-picker img { width: 58px; height: 58px; }
+  .plant-picker .number, .selection { display: none; }
+  .specimen { width: 100%; }
+  .stage { max-width: 480px; margin: auto; }
+  .transport { margin-top: 18px; }
+  .scrub-row { gap: 12px; }
+  .status { min-height: 0; }
+  .plant-description { margin-top: 2px; }
+  #description { min-height: 0; }
+  .motion-note, .sources { margin: 0; }
+  .downloads { margin-top: 0; padding-top: 18px; }
+  .gallery-notes { margin-top: 34px; display: block; }
+  .gallery-notes p:first-child { white-space: normal; margin-bottom: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}

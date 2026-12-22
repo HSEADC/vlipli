@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { renderPage } from '../vite.config.js';
-import { cardTagGroups } from '../content/catalog.mjs';
+import { cardTagGroups } from '../src/javascripts/data/catalog.mjs';
 
 const source = (name) => readFile(new URL('../' + name, import.meta.url), 'utf8');
-const guide = await source('styleguide.html');
+const guide = await source('src/pages/styleguide.html');
 const html = renderPage(guide, 'styleguide.html');
 
 test('the brand guide keeps existing UI examples addressable without JavaScript', () => {
@@ -20,7 +20,7 @@ test('the brand guide keeps existing UI examples addressable without JavaScript'
 });
 
 test('the color samples match the tag groups, marker washes and downloadable logo', async () => {
-  const markers = await source('markers.css');
+  const markers = await source('src/stylesheets/components/markers.css');
   const palette = guide.match(/<ul class="guide-palette"[^>]*>([\s\S]*?)<\/ul>/)[1];
   for (const { title, tone } of cardTagGroups) {
     const rule = tone === 'sun' ? markers : markers.split(`[data-marker-tone="${tone}"]`)[1];

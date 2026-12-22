@@ -1,0 +1,11 @@
+@media (width < 60rem) {
+  :root {
+    --paper-fold-offset: 0 -2px;
+    --page-gutter-start: max(1rem, env(safe-area-inset-left, 0px));
+    --page-gutter-end: max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}

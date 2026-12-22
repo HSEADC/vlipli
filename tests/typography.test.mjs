@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bindWords } from '../typography.js';
+import { bindWords } from '../src/javascripts/components/typography.js';
 import { renderTypography } from '../scripts/render-typography.mjs';
 import { renderPage } from '../vite.config.js';
-import { filterCatalog, indexCatalog } from '../catalog.js';
+import { filterCatalog, indexCatalog } from '../src/javascripts/components/catalog.js';
 
 test('Russian short words stay on the correct side of the line break', () => {
   const text = '«Я у окна и в саду». Можно ли на прогулку? Можно же и не идти. С тобой — да.';
