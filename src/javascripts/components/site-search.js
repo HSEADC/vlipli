@@ -200,6 +200,13 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
     openSearch();
     remember();
   });
+  // A story marks its parent section with aria-current="location". That link still navigates.
+  masthead.querySelector('a[aria-current="page"]')?.addEventListener('click', (event) => {
+    if (!isOpen() || event.defaultPrevented || event.button !== 0
+      || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    closeSearch();
+  });
   form.querySelector('[data-header-search-close]').addEventListener('click', () => closeSearch(true));
   form.addEventListener('submit', (event) => {
     event.preventDefault();
