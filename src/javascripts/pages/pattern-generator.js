@@ -1,6 +1,7 @@
 import { START, arrange, tile, iconGroup } from './pattern.js';
 import icons from '../data/pattern-icons.json';
 import prompt from '../data/pattern-prompt.txt?raw';
+import { mountPromptCopy } from '../components/prompt-copy.js';
 
 const root = document.querySelector('.S_Pattern');
 const picker = document.querySelector('.O_PatternPicker');
@@ -154,20 +155,8 @@ byId('png').onclick = async () => {
   }
 };
 
-byId('copy').onclick = async () => {
-  const manual = byId('manual');
-  try {
-    await navigator.clipboard.writeText(prompt.trim());
-    manual.hidden = true;
-    status.textContent = 'Промпт скопирован.';
-  } catch {
-    manual.hidden = false;
-    manual.value = prompt.trim();
-    manual.focus();
-    manual.select();
-    status.textContent = 'Текст выделен. Выбери «Скопировать».';
-  }
-};
+byId('manual').value = prompt.trim();
+mountPromptCopy(byId('copy'), byId('manual'), status);
 
 refresh();
 byId('default-pattern').hidden = true;

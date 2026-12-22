@@ -1,4 +1,5 @@
 import { mountSiteClock } from '../components/site-clock.js';
+import { mountPromptCopy } from '../components/prompt-copy.js';
 
 mountSiteClock(document.querySelector('.styleguide-controls__header'));
 
@@ -13,6 +14,11 @@ toggle.addEventListener('click', () => {
 });
 
 toggle.hidden = false;
+
+for (const group of document.querySelectorAll('[data-prompt]')) {
+  mountPromptCopy(group.querySelector('button'), group.querySelector('textarea'),
+    group.querySelector('[role="status"]'), group.dataset.prompt || undefined);
+}
 
 // Secondary examples belong to the preceding chapter, even on direct fragment visits.
 const nav = document.querySelector('.styleguide-nav');

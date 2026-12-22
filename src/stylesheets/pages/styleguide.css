@@ -469,6 +469,87 @@
 .marker-doodle-list li { display: grid; justify-items: center; gap: .375rem; }
 .marker-doodle-list img { inline-size: clamp(4.5rem, 7vw, 6rem); }
 
+.guide-pipeline [hidden], .guide-pipeline button[hidden] ~ [role="status"] { display: none; }
+.guide-poses, .guide-steps { padding: 0; margin: 1.5rem 0; list-style: none; }
+.guide-poses {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem .5rem;
+  margin-block-end: clamp(2rem, 4vw, 4rem);
+  text-align: center;
+  font: var(--type-summary);
+}
+
+/* Each frame covers one sixth of the same strip used by the moving character. */
+.guide-poses img { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; }
+.guide-pipeline h3 { margin: 0; }
+.guide-pipeline > p:not(.guide-intro) { max-inline-size: 66ch; font: var(--type-reading); margin-block-start: .625rem; }
+.guide-pipeline__files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.5rem;
+  margin-block-start: .75rem;
+  font: var(--type-reading);
+}
+
+.guide-pipeline :is(a, summary) {
+  display: inline-block;
+  padding-block: .625rem;
+  text-underline-offset: .18em;
+}
+.guide-pipeline summary { display: list-item; width: fit-content; cursor: pointer; }
+.guide-pipeline :is(a, summary):hover { text-decoration: underline 2px; }
+.guide-pipeline :is(a, summary, textarea):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.guide-pipeline [role="status"] { color: var(--ink-muted); font: var(--type-summary); }
+.guide-pipeline__files [role="status"] { flex: 1 0 9rem; min-block-size: 1lh; }
+.guide-pipeline textarea {
+  display: block;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-block-size: 22rem;
+  field-sizing: content;
+  padding: .75rem;
+  border: 1px solid var(--ink-rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--type-summary);
+  scroll-margin-block-start: var(--review-anchor-offset);
+  resize: vertical;
+}
+
+.guide-pipeline__files textarea { block-size: 12rem; }
+.guide-steps { border-block-end: 1px solid var(--ink-rule); }
+.guide-steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  gap: .375rem clamp(1rem, 3vw, 3rem);
+  align-items: start;
+  border-block-start: 1px solid var(--ink-rule);
+  padding-block: 1.25rem .625rem;
+  font: var(--type-summary-large);
+}
+.guide-steps h4 { margin: 0; }
+.guide-steps [role="status"] { max-inline-size: 15rem; text-align: center; }
+.guide-steps details { font: var(--type-summary); }
+.guide-steps details[open] { margin-block-end: .75rem; }
+
+@media (width < 60rem) {
+  .guide-poses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guide-steps li { grid-template-columns: minmax(0, 1fr) auto; }
+  .guide-steps h4 { grid-column: 1 / -1; }
+}
+
+@media (width <= 42rem) {
+  .guide-steps li { grid-template-columns: minmax(0, 1fr); }
+  .guide-steps [role="status"] { max-inline-size: none; min-block-size: 1lh; text-align: start; }
+  .guide-pipeline__files { gap: 0 1rem; }
+}
+
+@media (width < 30rem) {
+  .guide-poses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (width < 62rem) {
   .marker-palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

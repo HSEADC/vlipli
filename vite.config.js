@@ -9,6 +9,7 @@ import { renderDoodles } from './scripts/render-doodles.mjs';
 import { renderPicker } from './scripts/render-picker.mjs';
 import { renderTypography } from './scripts/render-typography.mjs';
 import { renderWallpapers } from './scripts/render-wallpapers.mjs';
+import { renderPipeline } from './scripts/render-pipeline.mjs';
 
 export const sourceRoot = new URL('./src/', import.meta.url);
 export const pagesRoot = new URL('pages/', sourceRoot);
@@ -24,7 +25,7 @@ export function pageSource(page) {
 
 export function renderPage(html, page) {
   const content = renderPicker(renderCatalog(html, page), page);
-  const illustrated = renderDoodles(page === 'wallpapers.html' ? renderWallpapers(content) : content);
+  const illustrated = renderDoodles(renderWallpapers(renderPipeline(content)));
   return renderTypography(renderSitePassers(renderSiteFooter(illustrated, page)));
 }
 

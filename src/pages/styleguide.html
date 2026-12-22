@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Как звучит и выглядит «Влипли». Логотип для скачивания, палитра, шрифты, пластилиновые герои и примеры для сайта и соцсетей.">
+    <meta name="description" content="Как звучит и выглядит «Влипли». Логотип, палитра, шрифты, промпты для серии пластилиновых иллюстраций и генератор паттернов.">
     <title>Стайлгайд — Влипли</title>
     <link rel="icon" href="/images/sun.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/stylesheets/style.css">
@@ -12,10 +12,12 @@
     <link rel="stylesheet" href="/stylesheets/components/marker-underline.css">
     <link rel="stylesheet" href="/stylesheets/pages/home.css">
     <link rel="stylesheet" href="/stylesheets/components/catalog.css">
+    <link rel="stylesheet" href="/stylesheets/components/pattern-generator.css">
     <link rel="stylesheet" href="/stylesheets/pages/styleguide.css">
     <link rel="stylesheet" href="/stylesheets/animation/paper-clay.css">
     <script type="module" src="/javascripts/animation/site-motion.js"></script>
     <script type="module" src="/javascripts/pages/styleguide.js"></script>
+    <script type="module" src="/javascripts/pages/pattern-generator.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#guide">К стайлгайду</a>
@@ -36,6 +38,8 @@
         <a class="A_TextButton text-button" href="#colors">Цвета</a>
         <a class="A_TextButton text-button" href="#type">Типографика</a>
         <a class="A_TextButton text-button" href="#paper">Графика</a>
+        <a class="A_TextButton text-button" href="#pipeline">Пайплайн</a>
+        <a class="A_TextButton text-button" href="#pattern">Паттерны</a>
         <a class="A_TextButton text-button" href="#applications">Носители</a>
         <a class="A_TextButton text-button" href="#interface">Интерфейс</a>
         <a class="A_TextButton text-button" href="#files">Файлы</a>
@@ -232,6 +236,8 @@
             <a href="#paper">Лепка и тени</a>
             <a href="#markers">Маркеры</a>
             <a href="#doodles">Рисунки на полях</a>
+            <a href="#pipeline">Как сделать серию кадров</a>
+            <a href="#pattern">Генератор паттернов</a>
           </nav>
           <div class="guide-spread">
             <div class="guide-copy">
@@ -306,6 +312,30 @@
           </ul>
         </section>
 
+        <section class="guide-pipeline" id="pipeline" aria-labelledby="pipeline-title">
+          <h2 class="guide-title" id="pipeline-title">Пайплайн <span class="marker-underline">генерации</span></h2>
+          <p class="guide-intro">Чтобы герой оставался узнаваемым во всей серии, сверяй каждый кадр с одним эталоном. Начни с правил лепки и съёмки. Вставь их в чат с генерацией изображений или прикрепи файл.</p>
+          <div class="guide-pipeline__files" data-prompt="Пайплайн скопирован.">
+            <button type="button" class="A_TextButton text-button" hidden>Скопировать пайплайн</button>
+            <a href="./assets/styleguide/plasticine-generation-pipeline.txt">Открыть пайплайн</a>
+            <a href="./assets/styleguide/plasticine-generation-pipeline.txt" download="plasticine-generation-pipeline.txt">Скачать TXT</a>
+            <p role="status"></p>
+            <textarea hidden readonly aria-label="Полный текст пайплайна"><!-- pipeline-text --></textarea>
+          </div>
+          <ol class="guide-poses" role="list" aria-label="Один шаг гусеницы">
+            <!-- caterpillar-poses -->
+          </ol>
+          <h3 class="review-section-title">Один шаг гусеницы в шести кадрах</h3>
+          <p>Сравни третий и пятый кадры. Тело меняет длину, а четыре зелёных сегмента и оба глаза на лбу видны в каждой позе.</p>
+          <p>Чтобы повторить серию, отправляй промпты по одному. Для своего сюжета замени описание героя и его движения.</p>
+          <ol class="guide-steps" role="list" aria-label="Промпты по шагам">
+            <!-- pipeline-steps -->
+          </ol>
+          <p>Сохрани исходники и промпты отдельно от файлов для сайта. При экспорте в WebP оставь пластилин непрозрачным, поле прозрачным, а тень полупрозрачной. Проверь края на белом листе и поверх цветного маркера.</p>
+        </section>
+
+        <!-- pattern-generator -->
+
         <section id="applications" aria-labelledby="applications-title">
           <h2 class="guide-title" id="applications-title">Носители</h2>
           <div class="guide-objects">
@@ -322,6 +352,7 @@
               <figcaption><strong>Шопер</strong>Крупные рисунки размещаем на расстоянии друг от друга и оставляем отступы от швов.</figcaption>
             </figure>
           </div>
+          <a class="A_TextButton text-button styleguide-example-link" href="#pattern">Собери свой узор</a>
         </section>
 
         <section id="interface" aria-labelledby="interface-title">
@@ -423,5 +454,6 @@
 
       <!-- site-footer -->
     </div>
+    <!-- pattern-picker -->
   </body>
 </html>
