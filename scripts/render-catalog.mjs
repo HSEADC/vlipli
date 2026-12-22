@@ -145,8 +145,8 @@ function searchForm({ search, articles, items }) {
         ${searchQuery({ label, placeholder })}
         ${searchGroup('actions', 'Хочется…', actionsFor(items))}
         ${articles ? '' : searchGroup('types', 'Кто рядом', companionTypes)}
-        <p role="status" data-catalog-status></p>
-      </form>`;
+      </form>
+      <p class="A_SearchStatus display-title" role="status" data-catalog-status></p>`;
 }
 
 export function renderMaterialCards(items, { search = false, sample = false, picker = false } = {}) {
@@ -322,11 +322,11 @@ function headerSearch(prefix) {
       </form>
       <section id="header-search-results" class="S_HeaderSearchResults" aria-label="Результаты поиска">
         <div class="M_HeaderSearchFeedback">
-          <p class="A_HeaderSearchStatus" role="status"></p>
+          <p class="A_SearchStatus display-title" role="status"></p>
           <button type="button" class="A_TextButton text-button" data-header-search-reset-tags hidden>Сбросить теги</button>
+          <a class="A_TextButton text-button A_HeaderSearchFallback" href="${prefix}search.html" hidden>Открыть страницу поиска</a>
         </div>
         <div class="W_HeaderSearchCards"></div>
-        <a class="A_TextButton text-button A_HeaderSearchFallback" href="${prefix}search.html" hidden>Открыть страницу поиска</a>
       </section>
     </div>
   </template>`;

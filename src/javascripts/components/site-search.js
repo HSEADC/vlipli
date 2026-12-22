@@ -121,21 +121,24 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
     const state = formState();
     const text = state.q.trim();
     const filtered = state.tags.length > 0 || state.scope !== 'all';
-    query.placeholder = filtered ? 'Что найти?' : example;
     clear.hidden = !text && !filtered;
     fallback.hidden = true;
     resetTags.hidden = true;
     syncControlMarkers?.(controls);
 
-    if (!cards.firstElementChild) showStatus('Ищем материалы…');
+    if (!cards.firstElementChild) {
+      results.setAttribute('aria-busy', 'true');
+      query.placeholder = 'Ищем материалы…';
+      showStatus(query.placeholder);
+    }
     try {
       const { list, entries } = await getCards();
       if (request !== revision) return;
       const count = filterCatalog(entries, text, state.tags, state.scope);
       if (!list.isConnected) cards.append(list);
-      cards.hidden = false;
+      cards.hidden = count === 0;
       results.scrollTop = 0;
-      showStatus(catalogStatus(count, filtered));
+      showStatus(catalogStatus(count, state.scope));
       resetTags.hidden = count > 0 || !state.tags.length;
       if (restoreLink) {
         const previous = [...list.querySelectorAll('[data-material]:not([hidden]) a')]
@@ -151,6 +154,11 @@ export function mountHeaderSearch(masthead, syncControlMarkers) {
       for (const tag of state.tags) url.searchParams.append('tag', tag);
       fallback.href = url.href;
       fallback.hidden = false;
+    } finally {
+      if (request === revision) {
+        results.removeAttribute('aria-busy');
+        query.placeholder = filtered ? 'Что найти?' : example;
+      }
     }
   }
 

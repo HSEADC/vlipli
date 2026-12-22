@@ -1,12 +1,15 @@
 @import "./markers.css";
 
-.catalog-layout {
-  grid-column: 1 / -1;
+.W_PageShell:has(> .catalog-layout) {
+  min-block-size: 100dvh;
+  grid-template-rows: auto 1fr auto;
 }
 
 .catalog-layout {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
+  grid-template-rows: auto 1fr;
   align-content: start;
   align-items: start;
   row-gap: var(--block-gap);
@@ -45,7 +48,20 @@
 .catalog-form > .M_SearchQuery { padding: .875rem var(--search-inset); }
 .catalog-form > .C_SearchTags { padding: .5rem calc(var(--search-inset) - var(--control-padding)); }
 .catalog-form .C_SearchTags > strong { padding-inline-start: var(--control-padding); }
-.catalog-form > [role="status"]:empty { position: absolute; }
+
+[data-catalog-status] {
+  grid-column: 1 / -1;
+  align-self: center;
+}
+[data-catalog-status]:empty { position: absolute; }
+[data-catalog-status]:not(:empty) + .C_MaterialCards { display: none; }
+
+.catalog-layout:has(> [data-catalog-status]:not(:empty)) {
+  padding-block-end: var(--block-gap);
+}
+.catalog-layout:has(> [data-catalog-status]:not(:empty)) > :is(.paper-clay, .passer-layer, [data-doodle-loose]) {
+  display: none;
+}
 
 .C_MaterialCards {
   display: grid;
@@ -133,6 +149,7 @@
 }
 
 @media (width < 60rem) {
+  .catalog-layout { grid-template-rows: auto auto 1fr; }
   .catalog-layout > :is(.catalog-heading, .catalog-form) { grid-column: 1 / -1; }
 }
 

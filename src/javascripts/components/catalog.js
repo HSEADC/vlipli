@@ -31,11 +31,11 @@ export function filterCatalog(entries, text, tags, scope = 'all') {
   return count;
 }
 
-export function catalogStatus(count, hasFilters) {
+export function catalogStatus(count, scope = 'all') {
   if (count) return '';
-  return bindWords(hasFilters
-    ? 'Ничего не нашлось. Попробуй другое слово или измени фильтры.'
-    : 'Ничего не нашлось. Попробуй другое слово.');
+  if (scope === 'article') return bindWords('Статей не нашлось');
+  if (scope === 'friend') return bindWords('Подборок не нашлось');
+  return bindWords('Ничего не нашлось');
 }
 
 function articleCardLayout(entries) {
@@ -75,11 +75,12 @@ export function mountCatalog(syncControlMarkers) {
   const example = query.placeholder;
   const filters = [...form.querySelectorAll('input[name="tag"]')];
   const filterLabels = form.querySelectorAll('[data-marker-selection]');
-  const status = form.querySelector('[data-catalog-status]');
+  const status = form.parentElement.querySelector('[data-catalog-status]');
   const clear = form.querySelector('[data-catalog-clear]');
   const results = document.getElementById(query.getAttribute('aria-controls'));
   const entries = indexCatalog(results);
-  const layoutArticles = results.closest('#articles') ? articleCardLayout(entries) : undefined;
+  const scope = results.closest('#articles') ? 'article' : results.closest('#friends') ? 'friend' : 'all';
+  const layoutArticles = scope === 'article' ? articleCardLayout(entries) : undefined;
 
   function render() {
     const url = new URL(location.href);
@@ -91,7 +92,7 @@ export function mountCatalog(syncControlMarkers) {
     const selected = filters.filter((filter) => filter.checked).map((filter) => filter.value);
     query.placeholder = selected.length ? 'Что найти?' : example;
     clear.hidden = !text && !selected.length;
-    status.textContent = catalogStatus(filterCatalog(entries, text, selected), selected.length > 0);
+    status.textContent = catalogStatus(filterCatalog(entries, text, selected), scope);
     layoutArticles?.();
     syncControlMarkers?.(filterLabels);
   }

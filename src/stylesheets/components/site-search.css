@@ -36,6 +36,7 @@
   padding: .875rem var(--header-gutter-end) .75rem var(--header-gutter-start);
   overflow-y: auto;
   overscroll-behavior: contain;
+  background: var(--paper);
   box-shadow: var(--paper-shadow-card);
   pointer-events: auto;
 }
@@ -98,13 +99,15 @@
   box-shadow: var(--paper-shadow-banner);
   pointer-events: auto;
 }
-.M_HeaderSearchFeedback {
+.A_SearchStatus { text-align: center; }
+.M_HeaderSearchFeedback:has(.A_SearchStatus:not(:empty)) {
   display: flex;
+  min-block-size: 100%;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
+  justify-content: center;
+  gap: .75rem;
 }
-.M_HeaderSearchFeedback:has(.A_HeaderSearchStatus:not(:empty)) { margin-block-end: 1rem; }
 
 @media (60rem <= width < 88rem) {
   .O_HeaderSearchForm > * { grid-column: 2 / 12; }
@@ -114,31 +117,20 @@
   .O_HeaderSearchForm > * { grid-column: 1 / -1; }
 }
 
-.S_HeaderSearch:not([data-open]) > .O_HeaderSearchForm {
-  clip-path: inset(0 -8px 100%);
-  translate: 0 -.875rem;
-}
-
-.S_HeaderSearch[data-open] > .O_HeaderSearchForm { clip-path: inset(0 -8px -12px); }
-
-.S_HeaderSearchResults {
-  opacity: 0;
-  translate: 0 clamp(1rem, 7vh, 4.5rem);
-}
-.S_HeaderSearch[data-open] > .S_HeaderSearchResults {
-  opacity: 1;
-  translate: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .O_HeaderSearchForm {
-    transition: clip-path var(--motion-header-time) var(--motion-paper),
-      translate var(--motion-header-time) var(--motion-paper);
+  /* Each sheet clears its edge of the viewport, including the paper shadow. */
+  .S_HeaderSearch:not([data-open]) > .O_HeaderSearchForm {
+    translate: 0 calc(-100% - 12px);
   }
-  .S_HeaderSearch[data-open] > .O_HeaderSearchForm { transition-duration: 280ms; }
+  .S_HeaderSearch:not([data-open]) > .S_HeaderSearchResults,
+  .S_HeaderSearchResults[aria-busy="true"] {
+    translate: 0 calc(100% + 12px);
+  }
+  .O_HeaderSearchForm,
   .S_HeaderSearchResults {
-    transition: opacity var(--motion-header-time) var(--motion-paper),
-      translate var(--motion-header-time) var(--motion-paper);
+    transition: translate var(--motion-header-time) var(--motion-paper);
   }
-  .S_HeaderSearch[data-open] > .S_HeaderSearchResults { transition-duration: 260ms; }
+  .S_HeaderSearch[data-open] > :is(.O_HeaderSearchForm, .S_HeaderSearchResults) {
+    transition-duration: 280ms;
+  }
 }

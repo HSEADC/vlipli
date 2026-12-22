@@ -32,11 +32,25 @@ test('section search gives the query and each tag group its own sheet', () => {
   }
 });
 
-test('search status only appears when there are no matches', () => {
-  assert.equal(catalogStatus(16, false), '');
-  assert.equal(catalogStatus(1, true), '');
-  assert.match(catalogStatus(0, false), /Ничего\sне\sнашлось/);
-  assert.match(catalogStatus(0, true), /измени\sфильтры/);
+test('empty results use one full-width status outside the filter form', () => {
+  for (const page of ['articles.html', 'friends.html', 'search.html']) {
+    const html = renderCatalog('<!-- material-catalog -->', page);
+    assert.equal(html.match(/role="status"/g)?.length, 1);
+    assert.match(html, /<\/form>\s*<p [^>]*role="status" data-catalog-status><\/p>\s*<ul [^>]*id="catalog-results"/);
+  }
+});
+
+test('incompatible tags show a short message for the selected section until a match returns', () => {
+  const entries = indexCatalog({ querySelectorAll: () => [
+    { dataset: { kind: 'article', tags: 'new-group start' }, textContent: 'Знакомство' },
+    { dataset: { kind: 'friend', tags: 'plant care' }, textContent: 'Кислица' },
+  ] });
+  for (const [scope, title] of [['all', 'Ничего'], ['article', 'Статей'], ['friend', 'Подборок']]) {
+    const count = filterCatalog(entries, '', ['new-group', 'care'], scope);
+    assert.equal(count, 0);
+    assert.equal(catalogStatus(count, scope).replaceAll('\u00a0', ' '), `${title} не нашлось`);
+    assert.equal(catalogStatus(filterCatalog(entries, '', [], scope), scope), '');
+  }
 });
 
 test('catalog and search cards show the same marker colors in filter order', () => {
